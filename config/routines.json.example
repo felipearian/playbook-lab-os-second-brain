@@ -1,0 +1,7 @@
+{
+  "_note": "Template for scheduled tasks and crons. Copy this file to config/routines.json and customize it.",
+  "routines": [
+    { "id": "rt:scan-graph", "label": "Scan graph data", "schedule": "on demand", "runner": "local", "access": "claude", "desc": "node scan.js - regenerates visual graph data", "links": [] },
+    { "id": "rt:brain-recall", "label": "Brain recall", "schedule": "on demand", "runner": "local", "access": "claude", "desc": "node brain.js recall 'query' - search memory", "links": [] }
+  ]
+}

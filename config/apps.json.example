@@ -1,0 +1,8 @@
+{
+  "_note": "Template for connected tools. Copy this file to config/apps.json and customize it.",
+  "apps": [
+    { "id": "app:notion", "label": "Notion", "kind": "mcp", "access": "claude", "status": "live", "desc": "MCP connector - notes", "links": [], "iconSlug": "notion" },
+    { "id": "app:gmail", "label": "Gmail", "kind": "mcp", "access": "claude", "status": "live", "desc": "MCP connector - email", "links": [], "iconSlug": "gmail" },
+    { "id": "app:hubspot", "label": "HubSpot", "kind": "mcp", "access": "claude", "status": "live", "desc": "MCP connector - CRM", "links": [], "iconSlug": "hubspot" }
+  ]
+}

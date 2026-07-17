@@ -1,0 +1,28 @@
+{
+  "_note": "Workspace configuration template. Copy this file to config/workspace.json and customize it.",
+  "root": "..",
+  "memoryDir": "MyMemory/notes",
+  "memoryIndex": "MyMemory/INDEX.md",
+  "skillDirs": [
+    ".gemini/config/skills",
+    ".agents/skills"
+  ],
+  "projectsDir": "Projects",
+  "sharedPrefixes": [
+    "MyMemory"
+  ],
+  "visibleRoots": [
+    "",
+    "MyMemory",
+    "Projects",
+    "Project-A",
+    "Project-B"
+  ],
+  "routing": {
+    "MyMemory/CLAUDE.md": [
+      "goal",
+      "goals",
+      "rules"
+    ]
+  }
+}

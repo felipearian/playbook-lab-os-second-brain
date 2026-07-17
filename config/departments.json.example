@@ -1,0 +1,83 @@
+{
+  "_note": "Departments mapping template. Copy this file to config/departments.json and customize it.",
+  "departments": [
+    {
+      "key": "sales",
+      "label": "Sales & Clients",
+      "color": "#E2ECBE",
+      "icon": "coin"
+    },
+    {
+      "key": "marketing",
+      "label": "Marketing",
+      "color": "#ff8a3d",
+      "icon": "pulse"
+    },
+    {
+      "key": "development",
+      "label": "Development",
+      "color": "#14C114",
+      "icon": "build"
+    },
+    {
+      "key": "learning",
+      "label": "Learning",
+      "color": "#f1c40f",
+      "icon": "book"
+    },
+    {
+      "key": "infrastructure",
+      "label": "Memory & Infra",
+      "color": "#a29bfe",
+      "icon": "api"
+    }
+  ],
+  "layers": [
+    {
+      "key": "A",
+      "label": "Applications",
+      "color": "#C5D3A3",
+      "shape": "hex",
+      "blurb": "Connected MCPs, CLIs, and APIs"
+    },
+    {
+      "key": "R",
+      "label": "Routines",
+      "color": "#f39c12",
+      "shape": "ringdot",
+      "blurb": "Scheduled automation tasks and crons"
+    },
+    {
+      "key": "M",
+      "label": "Memory",
+      "color": "#F7FFE6",
+      "shape": "chip",
+      "blurb": "Context files grouped by department"
+    },
+    {
+      "key": "S",
+      "label": "Skills",
+      "color": "#14C114",
+      "shape": "diamond",
+      "blurb": "Agent capabilities and skills"
+    }
+  ],
+  "projectPrefixes": {
+    "Project-A": "sales",
+    "Project-B": "marketing",
+    "Infrastructure": "infrastructure"
+  },
+  "pathRules": [
+    { "prefix": "Project-A", "dept": "sales" },
+    { "prefix": "Project-B", "dept": "marketing" },
+    { "prefix": "Infrastructure", "dept": "infrastructure" }
+  ],
+  "memoryKeywords": [
+    { "match": ["sales", "crm", "client"], "dept": "sales" },
+    { "match": ["marketing", "post", "social"], "dept": "marketing" },
+    { "match": ["code", "dev", "app"], "dept": "development" },
+    { "match": ["course", "learn", "study"], "dept": "learning" },
+    { "match": ["infra", "config", "brain"], "dept": "infrastructure" }
+  ],
+  "default": "sales"
+}

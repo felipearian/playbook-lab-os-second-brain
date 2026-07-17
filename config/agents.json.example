@@ -1,0 +1,4 @@
+{
+  "_note": "Template for agent configurations. Copy this file to config/agents.json.",
+  "agents": []
+}

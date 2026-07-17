@@ -1,8 +1,0 @@
-{
-  "_note": "Rotinas do workspace Felipe. Adicione aqui crons, scheduled tasks, e automações recorrentes.",
-  "routines": [
-    { "id": "rt:scan-grafo", "label": "Scan do grafo", "schedule": "on demand", "runner": "local", "access": "claude", "desc": "python brain/scan.py - regenera dados do grafo visual", "links": [] },
-    { "id": "rt:content-radar", "label": "Content Radar", "schedule": "on demand", "runner": "local", "access": "claude", "desc": "playbook-content-radar - monitoramento de conteúdo LinkedIn", "links": [] },
-    { "id": "rt:brain-recall", "label": "Brain recall", "schedule": "on demand", "runner": "local", "access": "claude", "desc": "node \"Playbook Lab OS Second Brain/brain.js\" recall 'pergunta' - retrieval de memória", "links": [] }
-  ]
-}

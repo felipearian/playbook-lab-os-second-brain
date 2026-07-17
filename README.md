@@ -6,6 +6,26 @@ workspace (`scan.js`), serves an interactive rings/orbit canvas
 JARVIS dashboard ("Open Cortex"). `brain.js` is the fast store/recall CLI
 for the file-based memory.
 
+## Setup
+
+Before running the server, copy all template configuration files in `config/` to `.json` format:
+
+```bash
+# On Windows (PowerShell)
+Get-ChildItem config/*.example | ForEach-Object { Copy-Item $_.FullName $_.FullName.Replace(".example", "") }
+
+# On Linux/macOS
+cp config/workspace.json.example config/workspace.json
+cp config/departments.json.example config/departments.json
+cp config/apps.json.example config/apps.json
+cp config/routines.json.example config/routines.json
+cp config/access-overrides.json.example config/access-overrides.json
+cp config/agents.json.example config/agents.json
+cp config/tweaks.json.example config/tweaks.json
+```
+
+Then, customize `config/workspace.json` and `config/departments.json` with the folder structure and rules of your own PC.
+
 ## Run
 
 ```bash
