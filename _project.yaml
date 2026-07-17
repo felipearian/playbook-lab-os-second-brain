@@ -2,7 +2,7 @@ id: playbook-lab-os-second-brain
 name: Playbook Lab OS Second Brain
 type: tool
 status: active
-repo: Matazarn8n/jarvis-cortex
+repo: felipenunes07/playbook-lab-os-second-brain
 workflows: []
 docs:
   - README.md
