@@ -1,14 +1,14 @@
-# Playbook Lab OS: Second Brain & Cortex Visualizer
+# Playbook Lab OS - Second Brain
 
-> Acelere a cognição operacional e centralize o conhecimento estratégico da sua empresa em um grafo interativo de alta performance.
+> Acelere a cognição operacional e centralize o conhecimento estratégico da sua empresa em um sistema de gestão de conhecimento interativo e de alta performance.
 
-O **Playbook Lab OS: Second Brain** é um motor de indexação e visualização de conhecimento projetado para equipes de vendas B2B, operações e agentes de IA. Ele transforma pastas de arquivos, notas soltas e integrações em um **Cortex Visual** — um grafo dinâmico em formato orbital que conecta processos, playbooks e ferramentas de forma inteligente e acionável.
+O **Playbook Lab OS - Second Brain** é um sistema completo de gestão de conhecimento e indexação de dados projetado para equipes de vendas B2B, operações e agentes de IA. Ele transforma pastas de arquivos, notas soltas e integrações em uma base de conhecimento unificada — mapeando processos, playbooks e ferramentas de forma inteligente e acionável por meio de um grafo dinâmico em formato orbital.
 
 ---
 
 ## 💡 Por que o Second Brain?
 
-Empresas de rápido crescimento acumulam conhecimento disperso: playbooks de vendas, informações de clientes, scripts de automação e rotinas comerciais. O **Cortex** resolve esse problema organizando e estruturando esse conhecimento na metodologia proprietária **ARMS**, tornando a busca de informações instantânea tanto para humanos quanto para copilotos de IA.
+Empresas de rápido crescimento acumulam conhecimento disperso: playbooks de vendas, informações de clientes, scripts de automação e rotinas comerciais. O **Second Brain OS** resolve esse problema organizando e estruturando esse conhecimento na metodologia proprietária **ARMS**, tornando a busca de informações instantânea tanto para humanos quanto para copilotos de IA.
 
 ---
 
@@ -26,7 +26,7 @@ O sistema classifica e exibe toda a inteligência da empresa em 4 pilares:
 ## 🔥 Principais Diferenciais Comerciais
 
 ### 🎨 Visualização Orbital Dinâmica
-Navegue pelo ecossistema de conhecimento por meio de um gráfico orbital interativo baseado em órbitas, anéis e cores de departamentos (Clientes, Conteúdo, Aprendizado, Infraestrutura, etc.). 
+Navegue pelo seu ecossistema de conhecimento por meio de um gráfico orbital interativo baseado em órbitas, anéis e cores de departamentos (Clientes, Conteúdo, Aprendizado, Infraestrutura, etc.).
 
 ### ⚡ Busca de Ultra-Alta Performance
 Busque e conecte referências entre mais de 40.000 arquivos de forma instantânea. O walker classificador mapeia referências cruzadas e links markdown em milissegundos.
@@ -65,9 +65,9 @@ cp config/tweaks.json.example config/tweaks.json
 ```
 
 ### 2. Configure seus Caminhos de Leitura
-Edite o arquivo `config/workspace.json` para apontar o caminho raiz (`root`) que o Cortex deve escanear, e personalize os nomes das suas pastas prioritárias em `visibleRoots`.
+Edite o arquivo `config/workspace.json` para apontar o caminho raiz (`root`) que o Second Brain deve escanear, e personalize os nomes das suas pastas prioritárias em `visibleRoots`.
 
-### 3. Inicie o Cortex Visualizer
+### 3. Inicie o Second Brain OS
 Instale as dependências padrão (se houver) e rode o servidor local:
 ```bash
 node server.js
