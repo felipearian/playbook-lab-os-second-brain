@@ -4,7 +4,7 @@
    panels, theme, tweak sliders. Skins own every pixel of drawing style. */
 window.BrainCore = (function () {
   const F = window.F2;
-  const ACC = { hermes: '#58abf5', claude: '#ff7a2e', both: '#d7dcea' };
+  const ACC = { hermes: '#C5D3A3', claude: '#ff7a2e', both: '#F7FFE6' };
   const ACCL = { hermes: 'Hermes only', claude: 'Claude only', both: 'Hermes + Claude' };
   const TEXT_EXT = new Set(['.md', '.txt', '.json', '.js', '.ts', '.jsx', '.tsx', '.html', '.htm', '.css', '.py', '.yaml', '.yml', '.toml', '.csv', '.xml', '.bat', '.sh', '.ps1', '.svg', '.log', '.mjs', '.cjs', '.vtt', '.srt']);
 
@@ -1336,9 +1336,9 @@ window.BrainCore = (function () {
   function buildPanels() {
     const skin = S.skin;
     // HUD (top-left): brand block
-    const hexSvg = `<svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#4f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l18 10v16L24 42 6 32V16Z"/><path d="M24 6v16l18 10" opacity="0.5"/><path d="M24 22L6 32" opacity="0.5"/></svg>`;
+    const brandSvg = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8V4z" fill="var(--accent)" fill-opacity="0.15"/></svg>`;
     document.getElementById('brain-hud').innerHTML = `
-      <div class="hud-brand">${hexSvg}<span class="hud-name">JARVIS</span><span class="hud-product">CORTEX</span></div>
+      <div class="hud-brand">${brandSvg}<span class="hud-logo-playbook">PLAYBOOK</span><span class="hud-logo-lab">LAB</span></div>
       <div class="hud-skin">${skin.title}</div>
       <div class="hud-tag">${skin.tagline}</div>
       <div class="hud-stats" id="brain-stats"></div>
@@ -1591,11 +1591,11 @@ window.BrainCore = (function () {
     const o = S.colorOverrides;
     for (const d of S.departments || []) S.deptColor[d.key] = (o.dept && o.dept[d.key]) || d.color;
     for (const l of S.layers || []) S.layerColor[l.key] = (o.layer && o.layer[l.key]) || l.color;
-    S.hermesColor = o.hermes || '#58abf5';
-    S.accent = o.accent || (S.T && S.T.css && S.T.css.accent) || '#ff6b1a';
+    S.hermesColor = o.hermes || '#C5D3A3';
+    S.accent = o.accent || (S.T && S.T.css && S.T.css.accent) || '#14C114';
     ACC.hermes = o.accHermes || S.hermesColor;
     ACC.claude = o.accClaude || '#ff7a2e';
-    ACC.both = o.accBoth || (S.theme === 'dark' ? '#d7dcea' : '#9a958a');
+    ACC.both = o.accBoth || (S.theme === 'dark' ? '#F7FFE6' : '#002316');
     if (S.T) {
       const base = S.skin.themes[S.theme];
       S.T.canvasBg = o.bg || base.canvasBg;
@@ -1697,7 +1697,7 @@ window.BrainCore = (function () {
     ring(R.apps, S.layerColor.A, 0.55);
     const fs = (8 + st.bandLabels * 30) / k + 4;
     ctx.textAlign = 'center';
-    ctx.font = `600 ${fs}px Outfit`;
+    ctx.font = `600 ${fs * 0.82}px Syne`;
     // every title has its own radial-offset dial, plus one shared angle dial
     const tAng = (st.t_ang ?? 0) * Math.PI * 2;
     const label = (r, name, col, offKey) => {

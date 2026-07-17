@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JARVIS · Cortex</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060d'/%3E%3Ccircle cx='16' cy='16' r='4.2' fill='%234f6bff'/%3E%3Ccircle cx='7' cy='9' r='1.9' fill='%232196f3'/%3E%3Ccircle cx='25' cy='11' r='1.9' fill='%23b47aff'/%3E%3Ccircle cx='23' cy='24' r='1.9' fill='%2356d97a'/%3E%3Ccircle cx='9' cy='24' r='1.9' fill='%23e040fb'/%3E%3C/svg%3E">
+<title>Playbook Lab · Cortex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23002316'/%3E%3Cpolygon points='11,9 23,16 11,23' fill='%2314C114'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;600;700;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_core.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
@@ -15,7 +15,7 @@
 <script src="_flows2.js"></script>
 <script src="_core.js"></script>
 <style>
-  .hud-title { font-weight: 700; letter-spacing: 4px; }
+  .hud-title { font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: 2px; }
   .hud-tag em { font-family: 'Source Serif 4', serif; font-style: italic; color: var(--accent); }
 </style>
 
@@ -31,15 +31,15 @@
 body.menu-open #brain-panel{display:block!important;margin-top:48px}
 #brain-legend{display:none}
 body.lg-open #brain-legend{display:block!important}
-.fab{position:fixed;z-index:80;font:600 12px 'Outfit',sans-serif;letter-spacing:1.6px;border:2px solid #f2efe8;color:#f2efe8;background:rgba(10,10,10,.9);padding:8px 15px;cursor:pointer;box-shadow:4px 4px 0 rgba(255,107,26,.9)}
-.fab:hover{border-color:#ff6b1a;color:#ff6b1a}
+.fab{position:fixed;z-index:80;font:600 12px 'Poppins',sans-serif;letter-spacing:1.6px;border:2px solid #F7FFE6;color:#F7FFE6;background:rgba(1,35,22,.9);padding:8px 15px;cursor:pointer;box-shadow:4px 4px 0 rgba(20,193,20,.9);transition: all .2s;}
+.fab:hover{border-color:#14C114;color:#14C114;box-shadow:2px 2px 0 rgba(20,193,20,.9);transform:translate(2px, 2px);}
 #fab-menu{top:14px;right:14px}
 #fab-legend{bottom:14px;left:14px}
 .hud-tagline:empty{display:none}
 #brain-viewer{z-index:95}
 .v-close{font-size:19px;line-height:1;padding:4px 12px}
-.hud-skin a{pointer-events:auto;color:#ff8a3d;text-decoration:none}
-.hud-skin a:hover{color:#ffb078;text-decoration:underline}
+.hud-skin a{pointer-events:auto;color:#14C114;text-decoration:none}
+.hud-skin a:hover{color:#F7FFE6;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -59,13 +59,12 @@ body.lg-open #brain-legend{display:block!important}
     const [cx, cy] = ctrl(a, b, i), u = 1 - t;
     return [u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y];
   }
-
   const skin = {
     key: 'final',
     forceTheme: 'dark',
     onlyAgents: [],
     sizeMul: { app: 3, routine: 2 },
-    layerColors: { S: '#ff6b1a' },
+    layerColors: { S: '#14C114' },
     tightClusters: true,
     clusterLayers: true,
     hubOrbit: true,
@@ -73,7 +72,7 @@ body.lg-open #brain-legend{display:block!important}
     freeDrop: true,
     transStyle: 'orbit',
     alwaysCurved: true,
-    title: 'GEEKOM workspace — nuveo',
+    title: 'workspace — nuveo',
     tagline: '',
     defaultTheme: 'dark',
     st: {
@@ -101,34 +100,34 @@ body.lg-open #brain-legend{display:block!important}
     ],
     themes: {
       dark: {
-        routerColor: '#ff944d',
-        canvasBg: '#05060d', guide: 'rgba(160,175,215,0.09)', inkLine: '165,175,205',
-        labelInk: 'rgba(190,198,222,0.62)', labelHot: '#ffffff', labelHalo: 'rgba(5,6,13,0.9)',
+        routerColor: '#14C114',
+        canvasBg: '#002316', guide: 'rgba(197,211,163,0.08)', inkLine: '20,193,20',
+        labelInk: 'rgba(247,255,230,0.72)', labelHot: '#F7FFE6', labelHalo: 'rgba(0,35,22,0.9)',
         css: {
-          font: 'Outfit', bg: '#05060d', panel: 'rgba(10,13,24,0.9)', ink: '#f5f7ff', muted: '#8b93ad',
-          faint: '#5a6a9a', border: 'rgba(79,107,255,0.16)', accent: '#4f6bff', 'input-bg': 'rgba(79,107,255,0.055)',
-          'tip-bg': '#0b0e1a', 'viewer-bg': '#080a14', hover: 'rgba(160,175,215,0.08)',
-          shadow: '0 16px 48px rgba(0,0,0,0.6)', 'seg-on-bg': '#dfe4f2', 'seg-on-ink': '#0a0d18',
+          font: 'Poppins', bg: '#002316', panel: 'rgba(1,42,26,0.85)', ink: '#F7FFE6', muted: '#C5D3A3',
+          faint: '#025333', border: 'rgba(20,193,20,0.18)', accent: '#14C114', 'input-bg': 'rgba(1,35,22,0.45)',
+          'tip-bg': 'rgba(1,42,26,0.95)', 'viewer-bg': 'rgba(0,35,22,0.88)', hover: 'rgba(20,193,20,0.08)',
+          shadow: '0 16px 48px rgba(0,10,5,0.7)', 'seg-on-bg': '#14C114', 'seg-on-ink': '#002316',
         },
       },
       light: {
-        routerColor: '#e05e10',
-        canvasBg: '#edf0f7', guide: 'rgba(35,45,80,0.09)', inkLine: '35,45,80',
-        labelInk: 'rgba(35,45,80,0.62)', labelHot: '#1a2033', labelHalo: 'rgba(237,240,247,0.9)',
+        routerColor: '#013B24',
+        canvasBg: '#F7FFE6', guide: 'rgba(0,35,22,0.08)', inkLine: '0,35,22',
+        labelInk: 'rgba(0,35,22,0.72)', labelHot: '#002316', labelHalo: 'rgba(247,255,230,0.9)',
         css: {
-          font: 'Outfit', bg: '#edf0f7', panel: 'rgba(250,251,254,0.94)', ink: '#1a2033', muted: '#5a6480',
-          faint: '#9aa3bd', border: 'rgba(35,45,80,0.13)', accent: '#e05e10', 'input-bg': 'rgba(35,45,80,0.05)',
-          'tip-bg': '#fafbfe', 'viewer-bg': '#fafbfe', hover: 'rgba(35,45,80,0.05)',
-          shadow: '0 16px 48px rgba(40,50,90,0.16)', 'seg-on-bg': '#1a2033', 'seg-on-ink': '#f5f7fc',
+          font: 'Poppins', bg: '#F7FFE6', panel: 'rgba(255,255,255,0.85)', ink: '#002316', muted: '#013B24',
+          faint: '#C5D3A3', border: 'rgba(0,35,22,0.15)', accent: '#14C114', 'input-bg': 'rgba(197,211,163,0.15)',
+          'tip-bg': 'rgba(255,255,255,0.95)', 'viewer-bg': 'rgba(247,255,230,0.88)', hover: 'rgba(20,193,20,0.06)',
+          shadow: '0 16px 48px rgba(0,35,22,0.12)', 'seg-on-bg': '#002316', 'seg-on-ink': '#F7FFE6',
         },
       },
     },
-
     // ---------- backdrop: seeded starfield / daylight observatory ----------
     drawBackdrop(g, W, H, S) {
       // option 1's hexFade backdrop VERBATIM (original engine): distance fade +
       // radial vignette - hexes glow near centre, melt away at the edges
-      g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, W, H);
+      g.fillStyle = S.theme === 'dark' ? '#002316' : '#F7FFE6';
+      g.fillRect(0, 0, W, H);
       const hexSize = 20, hS = hexSize * Math.sqrt(3), vS = hexSize * 1.5, cx0 = W / 2, cy0 = H / 2;
       const maxD = Math.sqrt(cx0 * cx0 + cy0 * cy0);
       const k = 0.55;
@@ -143,11 +142,13 @@ body.lg-open #brain-legend{display:block!important}
           const px = hx + hexSize * Math.cos(a), py = hy + hexSize * Math.sin(a);
           i === 0 ? g.moveTo(px, py) : g.lineTo(px, py);
         }
-        g.closePath(); g.strokeStyle = 'rgba(255,255,255,' + alpha + ')'; g.lineWidth = 0.6; g.stroke();
+        g.closePath();
+        g.strokeStyle = S.theme === 'dark' ? 'rgba(20,193,20,' + (alpha * 1.5) + ')' : 'rgba(0,35,22,' + (alpha * 0.8) + ')';
+        g.lineWidth = 0.6; g.stroke();
       }
       const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.72);
       v.addColorStop(0, 'rgba(0,0,0,0)');
-      v.addColorStop(1, 'rgba(0,0,0,0.4)');
+      v.addColorStop(1, S.theme === 'dark' ? 'rgba(0,10,5,0.45)' : 'rgba(247,255,230,0.3)');
       g.fillStyle = v; g.fillRect(0, 0, W, H);
     },
 
@@ -217,7 +218,7 @@ body.lg-open #brain-legend{display:block!important}
         ctx.lineWidth = Math.min(3, 0.7 + Math.sqrt(l.w || 1) * 0.13) / S.cam.k + 0.15;
         ctx.setLineDash([2, 10]); ctx.lineDashOffset = -S.tick * 0.35;
       } else if (l.k === 'route') {
-        ctx.strokeStyle = F.hexToRgba('#ff8a3d', 0.4 * Math.max(0.3, st.link + 0.15));
+        ctx.strokeStyle = F.hexToRgba(S.accent, 0.4 * Math.max(0.3, st.link + 0.15));
         ctx.lineWidth = 1.2 / S.cam.k;
       } else if (l.k === 'wire') {
         ctx.strokeStyle = F.hexToRgba(S.layerColor.A || '#50e3c2', 0.25 * st.link * 2); ctx.lineWidth = 0.6 / S.cam.k;
@@ -430,7 +431,7 @@ body.lg-open #brain-legend{display:block!important}
         }
         if (r * S.cam.k > 11) {
           ctx.fillStyle = S.theme === 'dark' ? '#05060d' : '#ffffff';
-          ctx.font = `700 ${Math.max(4.5, r * 0.6)}px Outfit`;
+          ctx.font = `700 ${Math.max(4.5, r * 0.6)}px Poppins`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(String(n.files || 0), n.x, n.y + 0.5);
           ctx.textBaseline = 'alphabetic';
@@ -491,16 +492,16 @@ body.lg-open #brain-legend{display:block!important}
         if (big) {
           const label = n.type === 'router' ? 'CLAUDE.MD' : n.label.toUpperCase();
           try { ctx.letterSpacing = '2px'; } catch (_) { }
-          ctx.font = n.type === 'router' || n.type === 'agent' ? '600 12px Outfit' : '600 10.5px Outfit';
+          ctx.font = n.type === 'router' || n.type === 'agent' ? '600 11px Syne' : '600 9.5px Syne';
           ctx.globalAlpha = dim ? 0.25 : 1;
           ctx.fillStyle = T.labelHalo; ctx.fillText(label, sx + 1, sy + r * S.cam.k + 16 + 1);
           ctx.fillStyle = n.type === 'agent' ? S.colorOf(n) : T.labelHot;
           ctx.fillText(label, sx, sy + r * S.cam.k + 16);
-          ctx.font = '500 8px Outfit';
+          ctx.font = '500 7.5px Poppins';
           ctx.globalAlpha = 1;
           continue;
         }
-        ctx.font = '400 9.5px Outfit';
+        ctx.font = '400 9px Poppins';
         ctx.globalAlpha = dim ? 0.18 : 1;
         const oy = sy + r * S.cam.k + 10;
         ctx.fillStyle = T.labelHalo; ctx.fillText(n.label, sx + 1, oy + 1);

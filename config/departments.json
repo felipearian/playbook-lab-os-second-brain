@@ -1,91 +1,114 @@
 {
-  "_note": "STEP 1: your agent proposes 3-6 departments from real workspace evidence, then fills prefixes/rules/keywords. Colors: keep them saturated and distinct.",
+  "_note": "5 departamentos reais do workspace Felipe, mapeados a partir das pastas do Desktop.",
   "departments": [
     {
-      "key": "hermes-os",
-      "label": "Hermes-OS",
-      "color": "#00bfa5",
-      "icon": "pulse"
-    },
-    {
-      "key": "nuveo-growth",
-      "label": "Nuveo Growth",
-      "color": "#ff2d78",
+      "key": "clientes",
+      "label": "Clientes",
+      "color": "#E2ECBE",
       "icon": "coin"
     },
     {
-      "key": "projects-dev",
-      "label": "Projects Dev",
-      "color": "#43d67d",
+      "key": "conteudo",
+      "label": "Conteúdo",
+      "color": "#ff8a3d",
+      "icon": "pulse"
+    },
+    {
+      "key": "playbook",
+      "label": "Playbook Lab",
+      "color": "#14C114",
       "icon": "build"
     },
     {
-      "key": "infra",
-      "label": "Infra",
-      "color": "#ff4444",
-      "icon": "api"
+      "key": "aprendizado",
+      "label": "Aprendizado",
+      "color": "#f1c40f",
+      "icon": "book"
     },
     {
-      "key": "perso",
-      "label": "Perso",
-      "color": "#22d3ee",
-      "icon": "book"
+      "key": "memoria",
+      "label": "Memória & Infra",
+      "color": "#a29bfe",
+      "icon": "api"
     }
   ],
   "layers": [
     {
       "key": "A",
       "label": "Applications",
-      "color": "#3f8fd4",
+      "color": "#C5D3A3",
       "shape": "hex",
-      "blurb": "MCP servers, CLIs and APIs the agents can reach"
+      "blurb": "MCPs, CLIs e APIs conectados (Notion, Gmail, Pipedrive, etc)"
     },
     {
       "key": "R",
       "label": "Routines",
-      "color": "#d99a1f",
+      "color": "#f39c12",
       "shape": "ringdot",
-      "blurb": "Scheduled automations that run without being asked"
+      "blurb": "Automações agendadas e crons"
     },
     {
       "key": "M",
       "label": "Memory",
-      "color": "#9a66e0",
+      "color": "#F7FFE6",
       "shape": "chip",
-      "blurb": "Every file of context, clustered by department"
+      "blurb": "Arquivos de contexto agrupados por departamento"
     },
     {
       "key": "S",
       "label": "Skills",
-      "color": "#ff6b1a",
+      "color": "#14C114",
       "shape": "diamond",
-      "blurb": "Capabilities the agents can run on demand"
+      "blurb": "Capabilities e skills do agente"
     }
   ],
   "projectPrefixes": {
-    "Hermes": "hermes-os",
-    "hermes-os-planning": "hermes-os",
-    "jarvis-os": "hermes-os",
-    "instagram-pipeline": "hermes-os",
-    "youtube-automation-agent": "hermes-os",
-    "nuveo-growth-os": "nuveo-growth"
+    "CRM XP": "clientes",
+    "CRM-XP": "clientes",
+    "Base Coat Marketing": "clientes",
+    "bcm-dashboard": "clientes",
+    "Cristiano - Center Cell": "clientes",
+    "Wechat Automation": "clientes",
+    "ops dashbaord": "clientes",
+    "operations-dashboard": "clientes",
+    "Orçamento fácil": "clientes",
+    "orcamento-rapido": "clientes",
+    "Linkedin Content": "conteudo",
+    "playbook-content-radar": "conteudo",
+    "PlaybookLab": "playbook",
+    "Claude Cowork for Sales": "playbook",
+    "playbook-sdr": "playbook",
+    "playbook-unipile": "playbook",
+    "youtube-victor": "playbook",
+    "benai-skills-develop": "aprendizado",
+    "build-claude-code-course": "aprendizado",
+    "AIHero": "aprendizado",
+    "Second Brain": "memoria",
+    "Jarvis": "memoria",
+    "Playbook Lab OS Second Brain": "memoria"
   },
   "pathRules": [
-    { "prefix": "hermes-os", "dept": "hermes-os" },
-    { "prefix": "hermes_core", "dept": "hermes-os" },
-    { "prefix": "nuveo-finance", "dept": "nuveo-growth" },
-    { "prefix": "scripts", "dept": "infra" },
-    { "prefix": "monitoring", "dept": "infra" },
-    { "prefix": ".claude", "dept": "infra" },
-    { "prefix": "geekom-infra", "dept": "infra" },
-    { "prefix": "obsidian-codex", "dept": "perso" },
-    { "prefix": "personality-codex", "dept": "perso" }
+    { "prefix": "CRM XP", "dept": "clientes" },
+    { "prefix": "Base Coat Marketing", "dept": "clientes" },
+    { "prefix": "Cristiano - Center Cell", "dept": "clientes" },
+    { "prefix": "Wechat Automation", "dept": "clientes" },
+    { "prefix": "ops dashbaord", "dept": "clientes" },
+    { "prefix": "Orçamento fácil", "dept": "clientes" },
+    { "prefix": "Linkedin Content", "dept": "conteudo" },
+    { "prefix": "PlaybookLab", "dept": "playbook" },
+    { "prefix": "benai-skills-develop", "dept": "aprendizado" },
+    { "prefix": "build-claude-code-course", "dept": "aprendizado" },
+    { "prefix": "AIHero", "dept": "aprendizado" },
+    { "prefix": "Second Brain", "dept": "memoria" },
+    { "prefix": "Jarvis", "dept": "memoria" },
+    { "prefix": ".gemini", "dept": "memoria" }
   ],
   "memoryKeywords": [
-    { "match": ["hermes", "jarvis", "agentic-os", "instagram", "youtube", "antfarm", "openclaw", "mcp-", "cloudflared", "channels", "control-room", "context-saturation"], "dept": "hermes-os" },
-    { "match": ["nuveo", "praxis", "swiss-job", "ai-fallback"], "dept": "nuveo-growth" },
-    { "match": ["smart-router", "ruflo", "figma-mcp", "firecrawl", "matazarn8n", "llm-cron", "claude-cli-model", "gsd-plan-session", "workspace-audit", "phase2-skills", "project-prompt-factory"], "dept": "infra" },
-    { "match": ["personality-codex", "veille-franchise"], "dept": "perso" }
+    { "match": ["crm", "base coat", "bcm", "center cell", "wechat", "orcamento", "orçamento", "cristiano", "rubia", "rúbia", "cloudflare-workers"], "dept": "clientes" },
+    { "match": ["linkedin", "content-radar", "post", "conteudo", "conteúdo", "artigo"], "dept": "conteudo" },
+    { "match": ["playbook", "sdr", "victor", "youtube", "unipile", "vendas", "b2b", "plugin"], "dept": "playbook" },
+    { "match": ["curso", "course", "aihero", "benai", "skills-develop", "aprendizado"], "dept": "aprendizado" },
+    { "match": ["brain", "memory", "recall", "jarvis", "cortex", "scan", "grafo", "mapa"], "dept": "memoria" }
   ],
-  "default": "projects-dev"
+  "default": "clientes"
 }

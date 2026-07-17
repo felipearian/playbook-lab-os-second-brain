@@ -1,28 +1,33 @@
 {
-  "_note": "Filled by your agent in Step 1. All paths are relative to the workspace root; root is relative to this repo folder.",
-  "root": "../..",
-  "memoryDir": ".claude/projects/-home-nuveo/memory",
-  "memoryIndex": "MEMORY.md",
+  "_note": "Workspace do Felipe — Desktop é a raiz. Paths relativos ao repo (Playbook Lab OS Second Brain está em Desktop/Playbook Lab OS Second Brain).",
+  "root": "..",
+  "memoryDir": "Second Brain/memory",
+  "memoryIndex": "Second Brain/MEMORY.md",
   "skillDirs": [
-    ".claude/skills",
-    ".agents/skills",
-    ".claude/commands"
+    ".gemini/config/skills",
+    ".agents/skills"
   ],
-  "projectsDir": "projects",
+  "projectsDir": "",
   "sharedPrefixes": [
-    "obsidian-codex"
+    "Second Brain"
   ],
   "visibleRoots": [
-    "projects",
-    "hermes-os",
-    "obsidian-codex",
-    "scripts",
-    "monitoring",
-    ".claude",
-    "hermes-os-prod"
+    "",
+    "Second Brain",
+    "Second Brain/memory",
+    "CRM XP",
+    "Base Coat Marketing",
+    "PlaybookLab",
+    "Linkedin Content",
+    "Jarvis",
+    "Cristiano - Center Cell",
+    "Wechat Automation",
+    "Orçamento fácil",
+    "ops dashbaord",
+    "benai-skills-develop"
   ],
   "routing": {
-    ".claude/CLAUDE.md": [
+    "Second Brain/CLAUDE.md": [
       "goal",
       "goals",
       "rule",
@@ -31,39 +36,22 @@
       "folder",
       "folders",
       "map",
-      "auth",
-      "oauth",
-      "token",
-      "gateway",
-      "smart-router",
-      "router",
-      "gsd",
-      "manifest",
-      "handoff"
+      "memory",
+      "brain",
+      "recall"
     ],
-    ".claude/projects/-home-nuveo/memory/pieges-connus.md": [
-      "piege",
-      "pieges",
-      "trap",
-      "gotcha",
-      "bug",
-      "connu"
-    ],
-    ".claude/projects/-home-nuveo/memory/MEMORY.md": [
-      "port",
-      "credential",
-      "credentials",
-      "service",
-      "services",
-      "chromadb",
-      "openclaw",
-      "ntfy",
-      "grafana",
-      "prometheus",
-      "ssh",
-      "docker",
-      "tailscale",
-      "cloudflare"
+    "Second Brain/MEMORY.md": [
+      "cliente",
+      "clientes",
+      "projeto",
+      "projetos",
+      "ferramenta",
+      "ferramentas",
+      "departamento",
+      "linkedin",
+      "victor",
+      "youtube",
+      "canal"
     ]
   }
 }

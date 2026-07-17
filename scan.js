@@ -22,7 +22,21 @@ const MD_MAX_READ = 1024 * 1024; // don't parse md files above 1MB
 
 // Directories whose direct children are visible by default. Everything else
 // folds into a single expandable node at its highest non-spine ancestor.
-const SPINE = new Set(WS.visibleRoots || ['', 'shared', '.claude', 'shared/memory', 'shared/docs', 'shared/projects', '.claude/skills', '.claude/commands']);
+const SPINE = new Set();
+
+function rebuildSpine(model) {
+  SPINE.clear();
+  const roots = WS.visibleRoots || ['', 'shared', '.claude', 'shared/memory', 'shared/docs', 'shared/projects', '.claude/skills', '.claude/commands'];
+  for (const r of roots) SPINE.add(r);
+  if (model && model.dirs) {
+    for (const [rel, d] of model.dirs.entries()) {
+      const name = d.name;
+      if (name === 'skills' || name === 'commands' || name === '.claude' || name === '.agents') {
+        SPINE.add(rel);
+      }
+    }
+  }
+}
 
 function loadJSON(p, fallback) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; }
@@ -56,7 +70,13 @@ function accessOf(rel, overrides) {
 
 const SKILL_DIRS = (WS.skillDirs || ['.claude/skills', '.claude/commands']).map(d => d.replace(/\/+$/, '') + '/');
 function layerOf(rel) {
-  for (const d of SKILL_DIRS) if (rel.startsWith(d)) return 'S';
+  const norm = rel.replace(/\\/g, '/');
+  for (const d of SKILL_DIRS) if (norm.startsWith(d)) return 'S';
+  // Universal fallback: classify as Skill ('S') if any path segment is exactly 'skills', 'commands', '.claude' or '.agents'
+  const segs = norm.split('/');
+  if (segs.some(s => s === 'skills' || s === 'commands' || s === '.claude' || s === '.agents')) {
+    return 'S';
+  }
   return 'M';
 }
 
@@ -224,7 +244,7 @@ function buildGraph(model, cfg) {
   function addFoldedDir(rel) {
     const d = dirs.get(rel);
     const name = d.name;
-    const layer = rel.startsWith('.claude/skills/') || rel.startsWith('.claude/commands/') ? 'S' : 'M';
+    const layer = layerOf(rel + '/');
     push({
       id: rel, type: 'dir', layer, label: name, folded: true,
       dept: deptOf(rel + '/', name, cfg), access: accessOf(rel + '/', cfg.overrides),
@@ -329,6 +349,7 @@ function runScan() {
     fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
     fs.writeFileSync(CACHE_FILE, JSON.stringify(newCache));
   } catch { }
+  rebuildSpine(model);
   const graph = buildGraph(model, cfg);
 
   // md links attach at file level; the client re-targets endpoints that sit
