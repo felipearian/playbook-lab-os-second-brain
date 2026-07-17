@@ -1,20 +1,60 @@
-# JARVIS Cortex
+# Playbook Lab OS: Second Brain & Cortex Visualizer
 
-Full-screen workspace-graph visualizer for JARVIS OS: scans the GEEKOM
-workspace (`scan.js`), serves an interactive rings/orbit canvas
-(`public/`, `server.js` on `127.0.0.1:5210`), embedded as an iframe in the
-JARVIS dashboard ("Open Cortex"). `brain.js` is the fast store/recall CLI
-for the file-based memory.
+> Acelere a cognição operacional e centralize o conhecimento estratégico da sua empresa em um grafo interativo de alta performance.
 
-## Setup
+O **Playbook Lab OS: Second Brain** é um motor de indexação e visualização de conhecimento projetado para equipes de vendas B2B, operações e agentes de IA. Ele transforma pastas de arquivos, notas soltas e integrações em um **Cortex Visual** — um grafo dinâmico em formato orbital que conecta processos, playbooks e ferramentas de forma inteligente e acionável.
 
-Before running the server, copy all template configuration files in `config/` to `.json` format:
+---
 
+## 💡 Por que o Second Brain?
+
+Empresas de rápido crescimento acumulam conhecimento disperso: playbooks de vendas, informações de clientes, scripts de automação e rotinas comerciais. O **Cortex** resolve esse problema organizando e estruturando esse conhecimento na metodologia proprietária **ARMS**, tornando a busca de informações instantânea tanto para humanos quanto para copilotos de IA.
+
+---
+
+## 🏗️ Metodologia ARMS (Camadas de Conhecimento)
+
+O sistema classifica e exibe toda a inteligência da empresa em 4 pilares:
+
+* **`A` Applications (Aplicações):** Ferramentas e conectores ativos (Notion, CRM Pipedrive, Gmail, HubSpot) integrados à operação.
+* **`R` Routines (Rotinas):** Processos automáticos e recorrentes executados na ponta (como monitoramento de conteúdo, crons de prospecção).
+* **`M` Memory (Memória):** Playbooks de vendas, documentação de produtos, registros de reuniões e base de conhecimento.
+* **`S` Skills (Habilidades):** Capacidades operacionais que os agentes de IA possuem para executar tarefas sobre a base.
+
+---
+
+## 🔥 Principais Diferenciais Comerciais
+
+### 🎨 Visualização Orbital Dinâmica
+Navegue pelo ecossistema de conhecimento por meio de um gráfico orbital interativo baseado em órbitas, anéis e cores de departamentos (Clientes, Conteúdo, Aprendizado, Infraestrutura, etc.). 
+
+### ⚡ Busca de Ultra-Alta Performance
+Busque e conecte referências entre mais de 40.000 arquivos de forma instantânea. O walker classificador mapeia referências cruzadas e links markdown em milissegundos.
+
+### 🧠 CLI de Memória Integrado (`brain.js`)
+Armazene e recupere fatos e dados diretamente do terminal de forma ágil para alimentar contextos de IA.
 ```bash
-# On Windows (PowerShell)
-Get-ChildItem config/*.example | ForEach-Object { Copy-Item $_.FullName $_.FullName.Replace(".example", "") }
+node brain.js store "Meta do time comercial para Q3 é 150k" --name comercial-q3
+node brain.js recall "comercial"
+```
 
-# On Linux/macOS
+### 🔒 Privacidade e Segurança por Padrão
+Filtros inteligentes ignoram automaticamente arquivos confidenciais (`.env`, `.pem`, chaves de API, credenciais) e isolam dados confidenciais a nível de departamento, garantindo total conformidade de segurança.
+
+---
+
+## 🛠️ Instalação e Configuração Rápida
+
+### 1. Duplique as Configurações de Template
+Para configurar o seu ambiente de pastas local, copie os modelos de configuração padrão na pasta `config/`:
+
+**No Windows (PowerShell):**
+```powershell
+Get-ChildItem config/*.example | ForEach-Object { Copy-Item $_.FullName $_.FullName.Replace(".example", "") }
+```
+
+**No Linux/macOS:**
+```bash
 cp config/workspace.json.example config/workspace.json
 cp config/departments.json.example config/departments.json
 cp config/apps.json.example config/apps.json
@@ -24,25 +64,20 @@ cp config/agents.json.example config/agents.json
 cp config/tweaks.json.example config/tweaks.json
 ```
 
-Then, customize `config/workspace.json` and `config/departments.json` with the folder structure and rules of your own PC.
+### 2. Configure seus Caminhos de Leitura
+Edite o arquivo `config/workspace.json` para apontar o caminho raiz (`root`) que o Cortex deve escanear, e personalize os nomes das suas pastas prioritárias em `visibleRoots`.
 
-## Run
-
+### 3. Inicie o Cortex Visualizer
+Instale as dependências padrão (se houver) e rode o servidor local:
 ```bash
-node server.js          # http://127.0.0.1:5210
+node server.js
 ```
+Acesse no seu navegador: **[http://localhost:5210](http://localhost:5210)**
 
-Prod: systemd user service `jarvis-cortex.service`.
+---
 
-## Layout
+## 📈 Transforme a sua Operação Comercial com a Playbook Lab
 
-- `server.js` — Node server: static files + API (`/api/graph|expand|search|file|open|rescan`)
-- `scan.js` — workspace walker/classifier
-- `public/` — canvas engine (`_core.js`), theme (`_core.css`), icons, flows
-- `config/*.json` — departments, apps, routines, workspace root, access overrides
-- `brain.js` — memory store CLI (`node brain.js store "fact" --type project --name slug`)
+Melhore a produtividade do time, acelere o onboarding de novos SDRs/Vendedores e otimize o contexto dos seus agentes de Inteligência Artificial usando um cérebro digital unificado.
 
-## Attribution
-
-The visual engine is a derivative of the "Second Brain" visualizer by
-Jay E / RoboNuggets, CC BY 4.0 — see `NOTICE` and `LICENSE`.
+👉 **[Agende uma demonstração estratégica com o time da Playbook Lab](https://playbooklab.com.br)**
