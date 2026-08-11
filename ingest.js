@@ -138,17 +138,30 @@ function collectDiario(days = 2) {
   return items;
 }
 
-/* Roda a ingestao e devolve o placar. Idempotente por construcao. */
+/* Roda a sincronizacao completa das fontes locais e devolve o placar.
+   Idempotente por construcao. Duas etapas, nesta ordem:
+     1. absorve o que o Victor escreveu a mao na caixa de entrada do espelho
+        (memory/todos.md), que e o caminho do Obsidian/celular pro painel;
+     2. le as pendencias dos diarios recentes.
+   Nenhuma das duas apaga ou sobrescreve tarefa existente. */
 function run(opts = {}) {
   const days = Number(opts.days) || 2;
+
+  let inbox = { absorbed: 0, added: 0, skipped: 0, kept: [] };
+  try { inbox = M.absorbInbox(); }
+  catch (e) { /* caixa de entrada torta nao pode travar a ingestao do diario */ }
+
   const candidates = collectDiario(days);
-  const res = M.mergeIngested(candidates);
+  const res = M.mergeIngested(candidates, inbox.kept || []);
+
   return {
     ok: true,
-    scanned: candidates.length,
-    added: res.added,
-    skipped: res.skipped,
-    sources: { diario: candidates.length },
+    scanned: candidates.length + (inbox.absorbed || 0),
+    added: res.added + (inbox.added || 0),
+    skipped: res.skipped + (inbox.skipped || 0),
+    sources: { diario: candidates.length, caixa_de_entrada: inbox.absorbed || 0 },
+    inbox_mantido: (inbox.kept || []).length,
+    espelho: M.mirrorPath(),
     files: listDiarios().slice(0, days),
   };
 }

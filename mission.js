@@ -20,6 +20,18 @@ const STATE_DIR = path.join(__dirname, 'state');
 const MISSION_FILE = path.join(STATE_DIR, 'mission.json');
 const TODOS_FILE = path.join(STATE_DIR, 'todos.json');
 
+/* Espelho no Second Brain. O JSON continua sendo a fonte da verdade (estruturado,
+   com status e dedupe); o markdown e regenerado a cada mudanca pra que o Claude,
+   numa sessao no vault, veja as tarefas na hora sem precisar do server no ar. */
+function vaultRoot() {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', 'workspace.json'), 'utf8'));
+    return cfg.root || null;
+  } catch { return null; }
+}
+const MIRROR_REL = path.join('memory', 'todos.md');
+const INBOX_HEAD = '## Caixa de entrada';
+
 const STATUSES = new Set(['open', 'doing', 'done', 'snoozed']);
 const SOURCES = new Set(['manual', 'diario', 'memory', 'call']);
 
@@ -118,7 +130,8 @@ function readStore() {
    Uma rotina externa pode estar escrevendo o arquivo no mesmo instante. Se o
    mtime mudou entre a leitura e a escrita, refazemos em cima do estado novo em
    vez de sobrescrever o trabalho do outro. */
-function mutate(applyFn, attempts = 4) {
+function mutate(applyFn, opts = {}) {
+  const attempts = opts.attempts || 4;
   let lastErr = null;
   for (let i = 0; i < attempts; i++) {
     const before = mtimeOf(TODOS_FILE);
@@ -128,9 +141,154 @@ function mutate(applyFn, attempts = 4) {
     catch (e) { lastErr = e; break; }
     if (mtimeOf(TODOS_FILE) !== before) continue; // alguem escreveu no meio, refaz
     atomicWriteJSON(TODOS_FILE, store);
+    /* Reescreve o espelho no vault. Sem keepInbox explicito, preservamos o que
+       estiver escrito a mao na caixa de entrada: uma acao no painel jamais pode
+       apagar o que o Victor digitou no Obsidian e ainda nao foi absorvido. */
+    writeMirror(store, opts.keepInbox !== undefined ? opts.keepInbox : readInbox());
     return out;
   }
   throw lastErr || new Error('todos.json esta ocupado, tente de novo em um instante');
+}
+
+// ---------- espelho em markdown no Second Brain ----------
+function laneOf(t, hoje) {
+  if (t.status === 'done') return 'done';
+  if (t.status === 'snoozed') return 'snoozed';
+  if (!t.due) return 'noDate';
+  if (t.due < hoje) return 'late';
+  if (t.due === hoje) return 'today';
+  return 'later';
+}
+
+function lineOf(t) {
+  const box = t.status === 'done' ? 'x' : ' ';
+  const bits = [];
+  if (t.due) bits.push('vence ' + t.due.slice(8, 10) + '/' + t.due.slice(5, 7));
+  if (t.origin && t.origin.label) bits.push('origem: ' + t.origin.label);
+  if (t.origin && t.origin.client) bits.push('[[' + t.origin.client + ']]');
+  if (t.needs_review) bits.push('conferir (extraída por IA)');
+  if (t.status === 'snoozed' && t.snooze_until) bits.push('adiada até ' + t.snooze_until);
+  return '- [' + box + '] ' + t.title + (bits.length ? ' · ' + bits.join(' · ') : '') + ' `' + t.id + '`';
+}
+
+function renderMirror(store, keepInbox) {
+  const hoje = today();
+  const lanes = { late: [], today: [], later: [], noDate: [], snoozed: [], done: [] };
+  for (const t of store.items) lanes[laneOf(t, hoje)].push(t);
+
+  const L = [];
+  L.push('---');
+  L.push('tipo: recurso');
+  L.push('frente: operacao');
+  L.push('gerado_em: ' + nowISO());
+  L.push('relacionados: [[PAINEL-MISSION-CONTROL]]');
+  L.push('---');
+  L.push('');
+  L.push('# To-dos do Victor');
+  L.push('');
+  L.push('> **Arquivo gerado pelo painel Mission Control.** Fonte da verdade:');
+  L.push('> `UI-VictorOS/state/todos.json`. As listas abaixo são reescritas a cada');
+  L.push('> mudança no painel, então **editar uma linha aqui não tem efeito**.');
+  L.push('>');
+  L.push('> **Para adicionar tarefa por aqui** (Obsidian, celular, ou o próprio Claude):');
+  L.push('> escreva na Caixa de entrada. A próxima sincronização absorve, dá id e move');
+  L.push('> pra lista certa. Nada do que já está no painel é apagado nesse processo.');
+  L.push('>');
+  L.push('> Para mudar status de uma tarefa existente, use o id: veja as instruções em');
+  L.push('> `.claude/skills/painel-ingestao-todos/SKILL.md`.');
+  L.push('');
+  L.push(INBOX_HEAD + ' (escreva aqui, o painel absorve)');
+  L.push('');
+  // o que o Victor escreveu e ainda nao foi absorvido volta intacto
+  if (keepInbox && keepInbox.length) { for (const l of keepInbox) L.push(l); L.push(''); }
+
+  const secs = [
+    ['late', 'Atrasadas'], ['today', 'Hoje'], ['later', 'Próximas'],
+    ['noDate', 'Sem prazo'], ['snoozed', 'Adiadas'],
+  ];
+  for (const [k, label] of secs) {
+    if (!lanes[k].length) continue;
+    L.push('## ' + label + ' (' + lanes[k].length + ')');
+    L.push('');
+    for (const t of lanes[k]) L.push(lineOf(t));
+    L.push('');
+  }
+  if (lanes.done.length) {
+    const recentes = lanes.done
+      .sort((a, b) => String(b.done_at || '').localeCompare(String(a.done_at || '')))
+      .slice(0, 20);
+    L.push('## Concluídas (últimas ' + recentes.length + ')');
+    L.push('');
+    for (const t of recentes) L.push(lineOf(t));
+    L.push('');
+  }
+  const abertas = store.items.filter(t => t.status !== 'done').length;
+  L.push('---');
+  L.push('');
+  L.push(abertas + ' em aberto · ' + lanes.done.length + ' concluída(s) · ' + store.items.length + ' no total.');
+  L.push('');
+  return L.join('\n');
+}
+
+function mirrorPath() {
+  const root = vaultRoot();
+  return root ? path.join(root, MIRROR_REL) : null;
+}
+
+/* Le as linhas que estao na caixa de entrada do espelho e ainda nao viraram tarefa. */
+function readInbox() {
+  const p = mirrorPath();
+  if (!p || !fs.existsSync(p)) return [];
+  let txt;
+  try { txt = fs.readFileSync(p, 'utf8'); } catch { return []; }
+  const lines = txt.split(/\r?\n/);
+  const out = [];
+  let inside = false;
+  for (const line of lines) {
+    if (line.startsWith(INBOX_HEAD)) { inside = true; continue; }
+    if (inside && /^##\s/.test(line)) break;
+    if (!inside) continue;
+    if (/^\s*$/.test(line)) continue;
+    if (/^\s*<!--/.test(line)) continue;
+    if (/^---\s*$/.test(line)) break;
+    out.push(line);
+  }
+  return out;
+}
+
+function writeMirror(store, keepInbox) {
+  const p = mirrorPath();
+  if (!p) return null;
+  try {
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    const tmp = p + '.tmp';
+    fs.writeFileSync(tmp, renderMirror(store || readStore(), keepInbox));
+    fs.renameSync(tmp, p);
+    return p;
+  } catch (e) {
+    // o espelho e conveniencia: se falhar, o painel nao pode cair por isso
+    return null;
+  }
+}
+
+/* Absorve o que foi escrito a mao na caixa de entrada. Linha que nao da pra
+   entender FICA lá, nunca e apagada em silencio. */
+function absorbInbox() {
+  const raw = readInbox();
+  if (!raw.length) return { absorbed: 0, kept: [], added: 0, skipped: 0 };
+  const cands = [], kept = [];
+  for (const line of raw) {
+    const t = line.replace(/^\s*[-*]\s*(\[[ xX]\]\s*)?/, '').trim();
+    if (t.length < 4) { kept.push(line); continue; }
+    cands.push({
+      title: t, source: 'manual',
+      dedupe_key: 'inbox:' + slug(t),
+      origin: { label: 'Escrita no brain', date: today(), ref: MIRROR_REL, note_path: MIRROR_REL },
+    });
+  }
+  if (!cands.length) { writeMirror(null, kept); return { absorbed: 0, kept, added: 0, skipped: 0 }; }
+  const res = mergeIngested(cands, kept);
+  return { absorbed: cands.length, kept, added: res.added, skipped: res.skipped };
 }
 
 function normalizeItem(raw) {
@@ -211,7 +369,7 @@ function deleteTodo(id) {
    Insere apenas o que e novo. Nunca toca no status do que ja existe, nunca
    remove nada, e nunca recria algo que o Victor ja concluiu (checagem por
    titulo normalizado, que pega a mesma pendencia repetida em dias diferentes). */
-function mergeIngested(candidates) {
+function mergeIngested(candidates, keepInbox) {
   return mutate(store => {
     const byKey = new Set(store.items.map(i => i.dedupe_key));
     const byTitle = new Set(store.items.map(i => titleKey(i.title)));
@@ -228,7 +386,7 @@ function mergeIngested(candidates) {
       added.push(item);
     }
     return { added: added.length, skipped: skipped.length, addedItems: added, skippedItems: skipped };
-  });
+  }, { keepInbox });
 }
 
 /* Tarefas adiadas cujo prazo chegou voltam para 'open' sozinhas. */
@@ -249,7 +407,8 @@ function wakeSnoozed() {
 }
 
 module.exports = {
-  STATE_DIR, MISSION_FILE, TODOS_FILE,
+  STATE_DIR, MISSION_FILE, TODOS_FILE, MIRROR_REL,
   nowISO, today, slug, titleKey, atomicWriteJSON,
   readMission, readStore, addManual, updateTodo, deleteTodo, mergeIngested, wakeSnoozed,
+  writeMirror, readInbox, absorbInbox, mirrorPath, renderMirror,
 };

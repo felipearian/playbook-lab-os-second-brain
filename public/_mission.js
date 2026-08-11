@@ -347,7 +347,7 @@
     if (!anyOpen) {
       card.appendChild(el('div', 'mc-empty', lanes.done.length
         ? 'Tudo concluído. Dia limpo.'
-        : 'Nenhuma tarefa. Adicione uma acima ou rode a ingestão do diário.'));
+        : 'Nenhuma tarefa. Adicione uma acima ou clique em Sincronizar.'));
     }
 
     if (lanes.done.length) {
@@ -371,11 +371,11 @@
     catch (e) { toast(e.message, true); }
   }
   async function runIngest() {
-    toast('lendo o diário...');
+    toast('sincronizando com o brain...');
     try {
       const r = await api('POST', '/api/mission/ingest', { days: 2 });
       await load();
-      toast(r.added ? r.added + ' tarefa(s) nova(s) do diário' : 'nada novo no diário');
+      toast(r.added ? r.added + ' tarefa(s) nova(s)' : 'nada novo pra trazer');
     } catch (e) { toast(e.message, true); }
   }
 
@@ -402,8 +402,8 @@
     clock.innerHTML = '<div class="mc-clock-d">' + String(now.getDate()).padStart(2, '0') + '/'
       + String(now.getMonth() + 1).padStart(2, '0') + '</div>'
       + '<div class="mc-clock-s">' + dias[now.getDay()] + '</div>';
-    const bIng = el('button', 'act', 'Ler diário');
-    bIng.title = 'ingerir as pendências dos diários recentes (não duplica)';
+    const bIng = el('button', 'act', 'Sincronizar');
+    bIng.title = 'absorve a caixa de entrada do brain e as pendências dos diários recentes (não duplica, não apaga nada)';
     bIng.onclick = runIngest;
     const bRef = el('button', 'act', 'Atualizar');
     bRef.onclick = () => load().then(() => toast('atualizado'));
