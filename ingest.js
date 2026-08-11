@@ -2,7 +2,7 @@
 
    Só entra aqui o que a gente consegue ler direto do disco (diario e memory).
    Fontes que exigem credencial (TLDV, Pipedrive, Whop, Composio, Apify) NAO
-   passam por aqui: quem escreve essas e uma rotina do Victor-OS, que joga o
+   passam por aqui: quem escreve essas e um agente/cron externo, que joga o
    resultado em state/todos.json pelo mesmo contrato (dedupe_key + origin).
 
    Toda tarefa gerada sai com dedupe_key estavel, pra rodar a ingestao mil vezes
@@ -15,8 +15,14 @@ const scan = require('./scan');
 const M = require('./mission');
 
 const ROOT = scan.ROOT;
-const DIARIO_DIR = path.join(ROOT, 'memory', 'diario');
-const CLIENTES_DIR = path.join(ROOT, 'clientes');
+
+/* Convencoes do vault, configuraveis em config/workspace.json -> missionControl.
+   Cada workspace nomeia suas pastas de um jeito: um chama de "memory/diario",
+   outro de "Journal". Sem isso o parser simplesmente nao acharia nada. */
+const DIARY_REL = M.mcOpt('diaryDir');
+const DIARIO_DIR = path.join(ROOT, DIARY_REL);
+const CLIENTES_DIR = path.join(ROOT, M.mcOpt('clientsDir'));
+const PENDING_RE = new RegExp(M.mcOpt('pendingHeadingPattern'), 'i');
 
 // ---------- helpers de texto ----------
 function cleanTitle(s) {
@@ -98,7 +104,7 @@ function parseDiario(file) {
     const h = line.match(/^(#{1,6})\s+(.*)$/);
     if (h) {
       const title = h[2];
-      if (/pend[eê]ncias/i.test(title)) { inSection = true; heading = title; }
+      if (PENDING_RE.test(title)) { inSection = true; heading = title; }
       else if (inSection) { inSection = false; }  // proxima secao encerra
       continue;
     }
@@ -115,8 +121,8 @@ function parseDiario(file) {
       origin: {
         label: 'Diário ' + fileDate.slice(8, 10) + '/' + fileDate.slice(5, 7),
         date: fileDate,
-        ref: 'memory/diario/' + file,
-        note_path: 'memory/diario/' + file,
+        ref: DIARY_REL + '/' + file,
+        note_path: DIARY_REL + '/' + file,
         client,
       },
       related: client ? ['[[' + client + ']]'] : [],
@@ -140,7 +146,7 @@ function collectDiario(days = 2) {
 
 /* Roda a sincronizacao completa das fontes locais e devolve o placar.
    Idempotente por construcao. Duas etapas, nesta ordem:
-     1. absorve o que o Victor escreveu a mao na caixa de entrada do espelho
+     1. absorve o que o usuario escreveu a mao na caixa de entrada do espelho
         (memory/todos.md), que e o caminho do Obsidian/celular pro painel;
      2. le as pendencias dos diarios recentes.
    Nenhuma das duas apaga ou sobrescreve tarefa existente. */

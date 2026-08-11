@@ -24,5 +24,12 @@
       "goals",
       "rules"
     ]
+  },
+  "missionControl": {
+    "_note": "Optional. Vault conventions the Mission Control screen reads. Omit the block to accept the defaults shown here.",
+    "diaryDir": "memory/diario",
+    "clientsDir": "clientes",
+    "mirrorPath": "memory/todos.md",
+    "pendingHeadingPattern": "pend[eê]ncias|pending"
   }
 }

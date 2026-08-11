@@ -102,7 +102,7 @@
   function renderNums(m) {
     const wrap = el('div', 'mc-nums');
     if (!m.big_numbers.length) {
-      wrap.appendChild(el('div', 'mc-empty', 'Sem números ainda. A rotina de refresh do Victor-OS escreve <code>state/mission.json</code>.'));
+      wrap.appendChild(el('div', 'mc-empty', 'Sem números ainda. A rotina de refresh escreve <code>state/mission.json</code>.'));
       return wrap;
     }
     for (const n of m.big_numbers) {
@@ -418,7 +418,7 @@
       inner.appendChild(el('div', 'mc-warn',
         '<div>&#9888;</div><div><b>Os números ainda não têm fonte.</b> Nenhuma rotina escreveu '
         + '<code>state/mission.json</code> ainda. Copie <code>state/mission.example.json</code> pra começar, '
-        + 'ou rode a rotina de refresh do Victor-OS. As tarefas abaixo funcionam normalmente.</div>'));
+        + 'ou rode a sua rotina de refresh. As tarefas abaixo funcionam normalmente.</div>'));
     }
 
     // Bloco 1

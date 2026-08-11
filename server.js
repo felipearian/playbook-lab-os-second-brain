@@ -183,7 +183,7 @@ const handle = async (req, res) => {
 
     // ---------- Mission Control ----------
     // O painel le tudo num fetch. Numeros e brief vem de state/mission.json,
-    // escrito pelas rotinas do Victor-OS (este server nunca chama API externa).
+    // escrito por um agente/cron externo (este server nunca chama API externa).
     if (p === '/api/mission' && req.method === 'GET') {
       let woke = 0;
       try { woke = mission.wakeSnoozed(); } catch { }

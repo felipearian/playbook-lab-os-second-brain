@@ -1,7 +1,7 @@
 /* mission.js - estado do Mission Control (Big Numbers, brief e store de to-dos).
 
    Regra de arquitetura: este modulo NUNCA fala com API externa e nunca guarda
-   segredo. Quem tem credencial sao as rotinas do Victor-OS, que reescrevem
+   segredo. Quem tem credencial e um agente/cron externo, que reescreve
    state/mission.json. Aqui a gente le arquivo e, no caso dos to-dos, escreve
    com seguranca.
 
@@ -21,15 +21,32 @@ const MISSION_FILE = path.join(STATE_DIR, 'mission.json');
 const TODOS_FILE = path.join(STATE_DIR, 'todos.json');
 
 /* Espelho no Second Brain. O JSON continua sendo a fonte da verdade (estruturado,
-   com status e dedupe); o markdown e regenerado a cada mudanca pra que o Claude,
+   com status e dedupe); o markdown e regenerado a cada mudanca pra que o agente,
    numa sessao no vault, veja as tarefas na hora sem precisar do server no ar. */
-function vaultRoot() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', 'workspace.json'), 'utf8'));
-    return cfg.root || null;
-  } catch { return null; }
+
+let _cfg = null;
+function cfg() {
+  if (_cfg) return _cfg;
+  try { _cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', 'workspace.json'), 'utf8')); }
+  catch { _cfg = {}; }
+  return _cfg;
 }
-const MIRROR_REL = path.join('memory', 'todos.md');
+function vaultRoot() { return cfg().root || null; }
+
+/* Convencoes do vault que o Mission Control precisa conhecer. Sao configuraveis
+   em config/workspace.json -> missionControl, porque cada workspace nomeia suas
+   pastas de um jeito. Os defaults abaixo sao so um chute razoavel. */
+const MC_DEFAULTS = {
+  diaryDir: 'memory/diario',
+  clientsDir: 'clientes',
+  mirrorPath: 'memory/todos.md',
+  pendingHeadingPattern: 'pend[eê]ncias|pending',
+};
+function mcOpt(key) {
+  const mc = cfg().missionControl || {};
+  return mc[key] || MC_DEFAULTS[key];
+}
+function mirrorRel() { return mcOpt('mirrorPath'); }
 const INBOX_HEAD = '## Caixa de entrada';
 
 const STATUSES = new Set(['open', 'doing', 'done', 'snoozed']);
@@ -143,7 +160,7 @@ function mutate(applyFn, opts = {}) {
     atomicWriteJSON(TODOS_FILE, store);
     /* Reescreve o espelho no vault. Sem keepInbox explicito, preservamos o que
        estiver escrito a mao na caixa de entrada: uma acao no painel jamais pode
-       apagar o que o Victor digitou no Obsidian e ainda nao foi absorvido. */
+       apagar o que o usuario digitou no editor e ainda nao foi absorvido. */
     writeMirror(store, opts.keepInbox !== undefined ? opts.keepInbox : readInbox());
     return out;
   }
@@ -184,10 +201,10 @@ function renderMirror(store, keepInbox) {
   L.push('relacionados: [[PAINEL-MISSION-CONTROL]]');
   L.push('---');
   L.push('');
-  L.push('# To-dos do Victor');
+  L.push('# To-dos');
   L.push('');
   L.push('> **Arquivo gerado pelo painel Mission Control.** Fonte da verdade:');
-  L.push('> `UI-VictorOS/state/todos.json`. As listas abaixo são reescritas a cada');
+  L.push('> `state/todos.json` do app. As listas abaixo são reescritas a cada');
   L.push('> mudança no painel, então **editar uma linha aqui não tem efeito**.');
   L.push('>');
   L.push('> **Para adicionar tarefa por aqui** (Obsidian, celular, ou o próprio Claude):');
@@ -199,7 +216,7 @@ function renderMirror(store, keepInbox) {
   L.push('');
   L.push(INBOX_HEAD + ' (escreva aqui, o painel absorve)');
   L.push('');
-  // o que o Victor escreveu e ainda nao foi absorvido volta intacto
+  // o que o usuario escreveu e ainda nao foi absorvido volta intacto
   if (keepInbox && keepInbox.length) { for (const l of keepInbox) L.push(l); L.push(''); }
 
   const secs = [
@@ -232,7 +249,7 @@ function renderMirror(store, keepInbox) {
 
 function mirrorPath() {
   const root = vaultRoot();
-  return root ? path.join(root, MIRROR_REL) : null;
+  return root ? path.join(root, mirrorRel()) : null;
 }
 
 /* Le as linhas que estao na caixa de entrada do espelho e ainda nao viraram tarefa. */
@@ -283,7 +300,7 @@ function absorbInbox() {
     cands.push({
       title: t, source: 'manual',
       dedupe_key: 'inbox:' + slug(t),
-      origin: { label: 'Escrita no brain', date: today(), ref: MIRROR_REL, note_path: MIRROR_REL },
+      origin: { label: 'Escrita no brain', date: today(), ref: mirrorRel(), note_path: mirrorRel() },
     });
   }
   if (!cands.length) { writeMirror(null, kept); return { absorbed: 0, kept, added: 0, skipped: 0 }; }
@@ -367,7 +384,7 @@ function deleteTodo(id) {
 
 /* mergeIngested: o coracao da confiabilidade.
    Insere apenas o que e novo. Nunca toca no status do que ja existe, nunca
-   remove nada, e nunca recria algo que o Victor ja concluiu (checagem por
+   remove nada, e nunca recria algo que o usuario ja concluiu (checagem por
    titulo normalizado, que pega a mesma pendencia repetida em dias diferentes). */
 function mergeIngested(candidates, keepInbox) {
   return mutate(store => {
@@ -407,7 +424,7 @@ function wakeSnoozed() {
 }
 
 module.exports = {
-  STATE_DIR, MISSION_FILE, TODOS_FILE, MIRROR_REL,
+  STATE_DIR, MISSION_FILE, TODOS_FILE, mirrorRel, mcOpt, vaultRoot,
   nowISO, today, slug, titleKey, atomicWriteJSON,
   readMission, readStore, addManual, updateTodo, deleteTodo, mergeIngested, wakeSnoozed,
   writeMirror, readInbox, absorbInbox, mirrorPath, renderMirror,
