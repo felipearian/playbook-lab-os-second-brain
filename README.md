@@ -41,6 +41,15 @@ node brain.js recall "comercial"
 ### 🔒 Privacidade e Segurança por Padrão
 Filtros inteligentes ignoram automaticamente arquivos confidenciais (`.env`, `.pem`, chaves de API, credenciais) e isolam dados confidenciais a nível de departamento, garantindo total conformidade de segurança.
 
+### 🎯 Mission Control (segunda tela)
+Além do grafo, o app tem uma tela de comando que responde três perguntas: **como vão meus números, como está meu dia, e o que eu preciso fazer agora.** Abre pelo botão `◈ MISSION CONTROL`, volta pro grafo clicando no logo, e alterna pela tecla `M`.
+
+- **Big Numbers:** cartões com valor, variação, meta e o ritmo necessário pra bater a meta. Um número sem fonte aparece como `--`, e um número velho aparece marcado. O painel nunca inventa nem zera dado.
+- **Morning Brief:** agenda do dia, follow-ups com contato à vista, e-mails que exigem resposta e as pendências que ficaram de ontem.
+- **To-do inteligente:** entrada manual mais ingestão automática das pendências do diário do vault. Cada tarefa carrega a origem: clicar nela abre a nota no viewer, e clicar no cliente salta pro nó dele no grafo.
+
+**O app continua sem falar com API externa.** Ele lê `state/mission.json`, escrito por quem tem as credenciais (um agente, um cron, um n8n). O contrato está em `state/mission.example.json`. As convenções de pasta do seu vault são configuráveis no bloco `missionControl` do `config/workspace.json`.
+
 ---
 
 ## 🛠️ Instalação e Configuração Rápida

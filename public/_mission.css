@@ -1,0 +1,230 @@
+/* _mission.css - Mission Control.
+   Herda os tokens do tema do grafo (--bg, --accent, --ink, --panel, --border),
+   pra parecer outra sala da mesma casa, e nao outro app. */
+
+#mc-root {
+  position: fixed; inset: 0; z-index: 70;
+  display: none;
+  opacity: 0;
+  transition: opacity .22s ease;
+  font-family: 'Poppins', sans-serif;
+  color: var(--ink);
+}
+#mc-root.on { display: block; }
+#mc-root.in { opacity: 1; }
+
+/* mesmo fundo hexagonal do grafo, desenhado uma vez num canvas estatico */
+#mc-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#mc-scroll {
+  position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
+  padding: 20px 26px 60px;
+}
+#mc-scroll::-webkit-scrollbar { width: 7px; }
+#mc-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+#mc-inner { max-width: 1520px; margin: 0 auto; }
+
+/* ---------- topo: marca clicavel que volta pro grafo ---------- */
+.mc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.mc-back {
+  display: flex; align-items: center; gap: 9px; cursor: pointer;
+  background: none; border: 0; padding: 0; font-family: inherit; text-align: left;
+  transition: opacity .15s;
+}
+.mc-back:hover { opacity: .72; }
+.mc-back-arrow { color: var(--accent); font-size: 20px; line-height: 1; margin-right: -2px; }
+.mc-back-name {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px;
+  color: var(--accent); letter-spacing: .5px; text-transform: uppercase;
+}
+.mc-back-os {
+  font-family: 'Source Serif 4', serif; font-style: italic; font-weight: 600;
+  font-size: 22px; color: var(--ink); margin-left: 1px; text-transform: uppercase;
+}
+.mc-back-sub { font-size: 9.5px; letter-spacing: 2px; color: var(--faint); margin-top: 4px; text-transform: uppercase; }
+
+.mc-top-right { display: flex; align-items: center; gap: 8px; }
+.mc-clock { text-align: right; }
+.mc-clock-d { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; }
+.mc-clock-s { font-size: 9.5px; letter-spacing: 1.4px; color: var(--faint); margin-top: 2px; text-transform: uppercase; }
+
+/* ---------- titulo de secao ---------- */
+.mc-h {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+  letter-spacing: 2.6px; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 11px; display: flex; align-items: center; gap: 10px;
+}
+.mc-h::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.mc-h .mc-h-note { font-family: 'Poppins', sans-serif; font-weight: 400; letter-spacing: .3px; font-size: 10px; color: var(--faint); text-transform: none; }
+
+/* ---------- Bloco 1: Big Numbers ---------- */
+.mc-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 11px; margin-bottom: 26px; }
+.mc-num {
+  position: relative; padding: 14px 15px 13px; border-radius: 13px;
+  background: var(--panel); border: 1px solid var(--border);
+  backdrop-filter: blur(9px); overflow: hidden;
+  transition: border-color .18s, transform .18s;
+}
+.mc-num:hover { border-color: rgba(20,193,20,.42); transform: translateY(-2px); }
+.mc-num-lab { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); font-weight: 600; line-height: 1.35; }
+/* abre espaco pra tag de estado nao encavalar no rotulo */
+.mc-num.stale .mc-num-lab, .mc-num:has(.mc-stale-tag) .mc-num-lab { padding-right: 62px; }
+.mc-num-val {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 33px; line-height: 1.05;
+  color: var(--accent); font-variant-numeric: tabular-nums; margin: 7px 0 2px;
+}
+.mc-num-val .mc-cur { font-size: 18px; font-weight: 700; opacity: .72; margin-right: 2px; }
+.mc-num-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-height: 15px; }
+.mc-delta { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mc-delta.up { color: var(--accent); }
+.mc-delta.down { color: #E5533D; }
+.mc-delta.flat { color: var(--faint); }
+.mc-num-goal { font-size: 10px; color: var(--muted); }
+
+/* barra de meta */
+.mc-bar { height: 3px; border-radius: 2px; background: rgba(197,211,163,.16); margin-top: 10px; overflow: hidden; }
+.mc-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width .5s ease; }
+.mc-pace { font-size: 9.5px; color: var(--faint); margin-top: 6px; letter-spacing: .2px; }
+.mc-note { color: #E8B84B; opacity: .85; }
+.mc-pace b { color: var(--muted); font-weight: 600; }
+
+/* numero velho: apagado e marcado, nunca fingindo estar fresco */
+.mc-num.stale { opacity: .48; }
+.mc-num.stale .mc-num-val { color: var(--muted); }
+.mc-stale-tag {
+  position: absolute; top: 11px; right: 11px; font-size: 8px; letter-spacing: 1px;
+  text-transform: uppercase; color: #E8B84B; border: 1px solid rgba(232,184,75,.4);
+  padding: 1px 5px; border-radius: 20px;
+}
+
+/* ---------- layout de duas colunas ---------- */
+.mc-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1080px) { .mc-cols { grid-template-columns: 1fr; } }
+
+.mc-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  backdrop-filter: blur(9px); padding: 15px 16px;
+}
+
+/* ---------- Bloco 3: To-do ---------- */
+.mc-add { display: flex; gap: 7px; margin-bottom: 13px; }
+.mc-add input {
+  flex: 1; padding: 10px 13px; font-size: 12.5px; font-family: inherit; color: var(--ink);
+  background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mc-add input::placeholder { color: var(--faint); }
+.mc-add input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,193,20,.14); }
+.mc-add button {
+  padding: 0 16px; font-size: 11px; font-weight: 700; font-family: inherit; letter-spacing: .6px;
+  border-radius: 9px; border: 1px solid var(--accent); background: var(--accent);
+  color: var(--seg-on-ink); cursor: pointer; transition: opacity .15s;
+}
+.mc-add button:hover { opacity: .85; }
+
+.mc-lane-h {
+  font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint);
+  font-weight: 700; margin: 15px 0 6px; display: flex; align-items: center; gap: 7px;
+}
+.mc-lane-h:first-child { margin-top: 0; }
+.mc-lane-h .mc-count {
+  background: var(--input-bg); border-radius: 20px; padding: 1px 7px; font-size: 9px;
+  color: var(--muted); letter-spacing: 0;
+}
+.mc-lane-h.hot { color: #E8B84B; }
+
+.mc-todo {
+  display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px;
+  border-radius: 10px; border: 1px solid transparent; transition: background .14s, border-color .14s;
+}
+.mc-todo:hover { background: var(--hover); border-color: var(--border); }
+.mc-todo.done { opacity: .42; }
+.mc-todo.done .mc-todo-t { text-decoration: line-through; }
+.mc-todo.review { border-color: rgba(232,184,75,.28); background: rgba(232,184,75,.05); }
+
+.mc-check {
+  flex-shrink: 0; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%;
+  border: 1.5px solid var(--faint); background: none; cursor: pointer; padding: 0;
+  transition: border-color .15s, background .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.mc-check:hover { border-color: var(--accent); }
+.mc-check.on { background: var(--accent); border-color: var(--accent); }
+.mc-check.on::after { content: ''; width: 5px; height: 8px; border: solid var(--seg-on-ink); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg) translate(-1px, -1px); }
+
+.mc-todo-body { flex: 1; min-width: 0; }
+.mc-todo-t { font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+.mc-todo-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+
+.mc-chip {
+  font-size: 9px; letter-spacing: .4px; padding: 2px 7px; border-radius: 20px;
+  border: 1px solid var(--border); color: var(--muted); background: var(--input-bg);
+  cursor: default; white-space: nowrap; font-family: inherit;
+}
+.mc-chip.act { cursor: pointer; transition: color .14s, border-color .14s; }
+.mc-chip.act:hover { color: var(--accent); border-color: var(--accent); }
+.mc-chip.src-call { border-color: rgba(20,193,20,.3); }
+.mc-chip.src-manual { opacity: .8; }
+.mc-chip.client { color: var(--accent); border-color: rgba(20,193,20,.32); }
+.mc-chip.due-late { color: #E5533D; border-color: rgba(229,83,61,.4); }
+.mc-chip.due-today { color: #E8B84B; border-color: rgba(232,184,75,.4); }
+.mc-chip.rev { color: #E8B84B; border-color: rgba(232,184,75,.4); }
+
+.mc-todo-acts { display: flex; gap: 4px; opacity: 0; transition: opacity .14s; flex-shrink: 0; }
+.mc-todo:hover .mc-todo-acts { opacity: 1; }
+.mc-icon-btn {
+  width: 22px; height: 22px; border-radius: 6px; border: 1px solid transparent;
+  background: none; color: var(--faint); cursor: pointer; font-size: 12px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit;
+  transition: color .14s, border-color .14s;
+}
+.mc-icon-btn:hover { color: var(--accent); border-color: var(--border); }
+.mc-icon-btn.danger:hover { color: #E5533D; }
+
+.mc-done-toggle {
+  margin-top: 14px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--faint); background: none; border: 0; cursor: pointer; font-family: inherit; padding: 4px 0;
+}
+.mc-done-toggle:hover { color: var(--muted); }
+
+/* ---------- Bloco 2: Morning Brief ---------- */
+.mc-brief-sec { margin-bottom: 16px; }
+.mc-brief-sec:last-child { margin-bottom: 0; }
+.mc-brief-h { font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint); font-weight: 700; margin-bottom: 7px; }
+.mc-row { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(197,211,163,.07); }
+.mc-row:last-child { border-bottom: 0; }
+.mc-row-time { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11.5px; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; width: 40px; }
+.mc-row-main { flex: 1; min-width: 0; }
+.mc-row-t { font-size: 12px; line-height: 1.35; }
+.mc-row-s { font-size: 10px; color: var(--faint); margin-top: 2px; }
+.mc-row-s a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
+.mc-row-s a:hover { color: var(--accent); }
+
+.mc-empty { font-size: 11px; color: var(--faint); padding: 8px 0; font-style: italic; }
+
+/* ---------- avisos ---------- */
+.mc-warn {
+  display: flex; gap: 9px; align-items: flex-start; padding: 11px 13px; margin-bottom: 16px;
+  border-radius: 11px; border: 1px solid rgba(232,184,75,.32); background: rgba(232,184,75,.07);
+  font-size: 11.5px; line-height: 1.5; color: var(--muted);
+}
+.mc-warn b { color: var(--ink); font-weight: 600; }
+.mc-warn code { font-size: 10.5px; background: var(--input-bg); padding: 1px 5px; border-radius: 4px; }
+
+.mc-toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+  z-index: 95; padding: 9px 16px; border-radius: 10px; font-size: 11.5px;
+  background: var(--tip-bg); border: 1px solid var(--border); color: var(--ink);
+  box-shadow: var(--shadow); opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.mc-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.mc-toast.err { border-color: rgba(229,83,61,.5); }
+
+/* ---------- FAB de entrada ---------- */
+#fab-mission { right: 18px; bottom: 22px; }
+body.mc-open #fab-mission, body.mc-open #fab-menu, body.mc-open #fab-legend,
+body.mc-open #brain-hud, body.mc-open #brain-panel, body.mc-open #brain-legend,
+body.mc-open #brain-tip { display: none !important; }
+body.mc-open #brain-canvas { opacity: 0; transform: scale(1.04); transition: opacity .22s ease, transform .22s ease; }
+#brain-canvas { transition: opacity .22s ease, transform .22s ease; }

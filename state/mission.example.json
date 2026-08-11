@@ -1,0 +1,112 @@
+{
+  "_comment": "CONTRATO de exemplo do Mission Control. Valores sao placeholders, nao dados reais. Um agente ou cron externo reescreve state/mission.json neste formato. O server nunca chama API externa: ele so le este arquivo.",
+  "generated_at": "2026-08-11T07:00:00-03:00",
+  "big_numbers": [
+    {
+      "key": "youtube_subs",
+      "label": "Inscritos YouTube",
+      "value": 1000,
+      "delta_7d": null,
+      "goal": 2000,
+      "goal_label": "meta mes",
+      "format": "int",
+      "source": "composio",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "linkedin_followers",
+      "label": "Seguidores LinkedIn",
+      "value": 1000,
+      "delta_7d": null,
+      "goal": 2000,
+      "goal_label": "meta mes",
+      "format": "int",
+      "source": "unipile",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "instagram_followers",
+      "label": "Seguidores Instagram",
+      "value": 1000,
+      "delta_7d": null,
+      "goal": 2000,
+      "goal_label": "meta mes",
+      "format": "int",
+      "source": "apify",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "meetings_scheduled",
+      "label": "Reunioes agendadas",
+      "value": 10,
+      "delta_7d": null,
+      "goal": null,
+      "goal_label": "mes corrente",
+      "format": "int",
+      "source": "cal.com",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "revenue_forecast",
+      "label": "Faturamento previsto",
+      "value": 10000,
+      "delta_7d": null,
+      "goal": 100000,
+      "goal_label": "meta MRR",
+      "format": "brl",
+      "source": "pipedrive",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false,
+      "note": "N dos M deals abertos estao sem valor"
+    },
+    {
+      "key": "community_vip",
+      "label": "Membros VIP ativos",
+      "value": 10,
+      "delta_7d": null,
+      "goal": null,
+      "goal_label": "pagantes na Whop",
+      "format": "int",
+      "source": "whop",
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false
+    }
+  ],
+  "brief": {
+    "agenda": [
+      {
+        "time": "14:00",
+        "title": "Nome do lead ou cliente",
+        "kind": "venda | interna | cliente",
+        "link": "https://meet.google.com/xxx"
+      }
+    ],
+    "followups": [
+      {
+        "deal": "Empresa #000",
+        "due": "2026-08-11",
+        "value": 0,
+        "stage": "Proposta",
+        "contact": {
+          "name": "Nome do contato",
+          "email": "contato@exemplo.com",
+          "phone": "+55 00 00000-0000"
+        }
+      }
+    ],
+    "emails": [
+      {
+        "from": "Remetente",
+        "subject": "Assunto",
+        "why": "por que exige resposta hoje"
+      }
+    ],
+    "onde_parei": [
+      "Pendencia que ficou do dia anterior, vinda do memory/diario"
+    ]
+  }
+}
