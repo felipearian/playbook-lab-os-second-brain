@@ -82,9 +82,9 @@ function listDiarios() {
   } catch { return []; }
 }
 
-/* Extrai as pendencias de um diario. O formato do Victor e consistente:
-     ## Pendências pra amanhã (11/08)
-     - **Follow-ups que vencem 11/08:** Monster Films (#306) e C3G (#313)
+/* Extrai as pendencias de um diario. O formato e consistente:
+     ## Pendências pra amanhã (16/01)
+     - **Follow-ups que vencem 16/01:** Empresa A (#000) e Empresa B (#001)
    Pegamos so os bullets de primeiro nivel da secao. */
 function parseDiario(file) {
   const fileDate = file.slice(0, 10);
