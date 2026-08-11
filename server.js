@@ -8,6 +8,12 @@
      GET  /api/file?path=rel    text content for the in-app viewer
      POST /api/open {path}      open a file on the device
      POST /api/rescan           force a full rescan
+   Mission Control:
+     GET  /api/mission          big numbers + brief + to-dos, num unico fetch
+     POST /api/todo             adiciona tarefa manual
+     PATCH /api/todo            muda status / prazo / adiamento
+     DELETE /api/todo?id=       descarta tarefa
+     POST /api/mission/ingest   ingere pendencias do diario (idempotente)
 */
 'use strict';
 const http = require('http');
@@ -15,6 +21,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const scan = require('./scan');
+const mission = require('./mission');
+const ingest = require('./ingest');
 
 const PORT = Number(process.env.PORT) || 5210;
 const PUBLIC = path.join(__dirname, 'public');
@@ -171,6 +179,53 @@ const handle = async (req, res) => {
     if (p === '/api/meta' && req.method === 'GET') {
       const r = await (scanPromise || startScan());
       return sendJSON(res, r.meta || {});
+    }
+
+    // ---------- Mission Control ----------
+    // O painel le tudo num fetch. Numeros e brief vem de state/mission.json,
+    // escrito pelas rotinas do Victor-OS (este server nunca chama API externa).
+    if (p === '/api/mission' && req.method === 'GET') {
+      let woke = 0;
+      try { woke = mission.wakeSnoozed(); } catch { }
+      return sendJSON(res, {
+        mission: mission.readMission(),
+        todos: mission.readStore().items,
+        meta: { now: mission.nowISO(), today: mission.today(), woke },
+      });
+    }
+
+    // adiciona tarefa manual
+    if (p === '/api/todo' && req.method === 'POST') {
+      let body = {};
+      try { body = JSON.parse(await readBody(req)); } catch { return sendJSON(res, { error: 'Bad JSON' }, 400); }
+      if (!body.title || !String(body.title).trim()) return sendJSON(res, { error: 'titulo obrigatorio' }, 400);
+      try { return sendJSON(res, { ok: true, item: mission.addManual(body) }, 201); }
+      catch (e) { return sendJSON(res, { error: e.message }, 500); }
+    }
+
+    // muda status / prazo / adiamento
+    if (p === '/api/todo' && req.method === 'PATCH') {
+      let body = {};
+      try { body = JSON.parse(await readBody(req)); } catch { return sendJSON(res, { error: 'Bad JSON' }, 400); }
+      if (!body.id) return sendJSON(res, { error: 'id obrigatorio' }, 400);
+      try { return sendJSON(res, { ok: true, item: mission.updateTodo(body.id, body) }); }
+      catch (e) { return sendJSON(res, { error: e.message }, /nao encontrada/.test(e.message) ? 404 : 500); }
+    }
+
+    // descarta tarefa (usado pelo "isso nao e tarefa" do needs_review)
+    if (p === '/api/todo' && req.method === 'DELETE') {
+      const id = url.searchParams.get('id');
+      if (!id) return sendJSON(res, { error: 'id obrigatorio' }, 400);
+      try { return sendJSON(res, { ok: true, item: mission.deleteTodo(id) }); }
+      catch (e) { return sendJSON(res, { error: e.message }, /nao encontrada/.test(e.message) ? 404 : 500); }
+    }
+
+    // roda a ingestao das fontes locais do vault (diario). Idempotente.
+    if (p === '/api/mission/ingest' && req.method === 'POST') {
+      let body = {};
+      try { body = JSON.parse(await readBody(req) || '{}'); } catch { body = {}; }
+      try { return sendJSON(res, ingest.run(body)); }
+      catch (e) { return sendJSON(res, { error: e.message }, 500); }
     }
 
     res.writeHead(404); res.end('Unknown endpoint');

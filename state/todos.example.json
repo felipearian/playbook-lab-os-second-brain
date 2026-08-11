@@ -1,0 +1,50 @@
+{
+  "_comment": "Store de to-dos do Mission Control. Regras: dedupe_key obrigatoria em tudo que e ingerido; merge por dedupe_key preservando status; escrita atomica (tmp + rename); ingestao nunca apaga tarefa do usuario.",
+  "version": 1,
+  "items": [
+    {
+      "id": "t_exemplo1",
+      "dedupe_key": "diario:2026-08-10:cravar-pacote-do-bebedouros-302",
+      "title": "Cravar pacote do Bebedouros (#302)",
+      "status": "open",
+      "source": "diario",
+      "origin": {
+        "label": "Diario 10/08",
+        "date": "2026-08-10",
+        "ref": "memory/diario/2026-08-10.md",
+        "client": null,
+        "note_path": "memory/diario/2026-08-10.md"
+      },
+      "related": [],
+      "goal": 3,
+      "due": "2026-08-11",
+      "snooze_until": null,
+      "needs_review": false,
+      "created_at": "2026-08-11T08:00:00-03:00",
+      "updated_at": "2026-08-11T08:00:00-03:00",
+      "done_at": null
+    },
+    {
+      "id": "t_exemplo2",
+      "dedupe_key": "tldv:mtg_123:ap2",
+      "title": "Mandar o escopo das 3 skills pro B3G",
+      "status": "open",
+      "source": "call",
+      "origin": {
+        "label": "Call B3G weekly",
+        "date": "2026-08-10",
+        "ref": "tldv:mtg_123",
+        "client": "B3G",
+        "note_path": "clientes/B3G/B3G.md"
+      },
+      "related": ["[[B3G]]"],
+      "goal": null,
+      "due": "2026-08-14",
+      "snooze_until": null,
+      "needs_review": true,
+      "created_at": "2026-08-11T08:00:00-03:00",
+      "updated_at": "2026-08-11T08:00:00-03:00",
+      "done_at": null
+    }
+  ]
+}

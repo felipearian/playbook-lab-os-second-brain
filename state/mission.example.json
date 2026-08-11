@@ -1,0 +1,110 @@
+{
+  "_comment": "Contrato do Mission Control. As rotinas do Victor-OS (Composio, Apify, Unipile, Pipedrive, Whop, Calendar, Gmail) reescrevem state/mission.json neste formato. O server nunca chama API externa: ele so le este arquivo.",
+  "generated_at": "2026-08-10T07:00:00-03:00",
+  "big_numbers": [
+    {
+      "key": "youtube_subs",
+      "label": "Inscritos YouTube",
+      "value": 6540,
+      "delta_7d": 120,
+      "goal": 10000,
+      "goal_label": "meta ago",
+      "format": "int",
+      "source": "composio",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "linkedin_followers",
+      "label": "Seguidores LinkedIn",
+      "value": 21480,
+      "delta_7d": 190,
+      "goal": 24000,
+      "goal_label": "meta ago",
+      "format": "int",
+      "source": "unipile",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "instagram_followers",
+      "label": "Seguidores Instagram",
+      "value": 168,
+      "delta_7d": 22,
+      "goal": 2000,
+      "goal_label": "meta ago",
+      "format": "int",
+      "source": "apify",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "meetings_scheduled",
+      "label": "Reuniões agendadas",
+      "value": 7,
+      "delta_7d": null,
+      "goal": null,
+      "goal_label": "esta semana",
+      "format": "int",
+      "source": "calendar",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "revenue_forecast",
+      "label": "Faturamento previsto",
+      "value": 96400,
+      "delta_7d": 12800,
+      "goal": 150000,
+      "goal_label": "meta MRR",
+      "format": "brl",
+      "source": "pipedrive",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "community_members",
+      "label": "Inscritos comunidade",
+      "value": 1752,
+      "delta_7d": 31,
+      "goal": null,
+      "goal_label": "pagantes ativos",
+      "format": "int",
+      "source": "whop",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    },
+    {
+      "key": "community_mrr",
+      "label": "Faturamento comunidade",
+      "value": 2810,
+      "delta_7d": 60,
+      "goal": 3000,
+      "goal_label": "meta MRR",
+      "format": "brl",
+      "source": "whop",
+      "updated_at": "2026-08-10T07:00:00-03:00",
+      "stale": false
+    }
+  ],
+  "brief": {
+    "agenda": [
+      { "time": "14:00", "title": "Victor + Junior", "kind": "interna", "link": "" }
+    ],
+    "followups": [
+      {
+        "deal": "Bebedouros #302",
+        "due": "2026-08-11",
+        "value": 0,
+        "stage": "Proposta",
+        "contact": { "name": "", "email": "", "phone": "" }
+      }
+    ],
+    "emails": [
+      { "from": "", "subject": "", "why": "" }
+    ],
+    "onde_parei": [
+      "Cravar pacote do Bebedouros (#302) e Monster Films (#306)"
+    ]
+  }
+}

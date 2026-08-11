@@ -930,6 +930,7 @@ window.BrainCore = (function () {
 
   // ======================= render loop =======================
   function loop() {
+    if (window.__mcPaused) { requestAnimationFrame(loop); return; } // Mission Control aberto: nao gasta CPU desenhando o grafo escondido
     const st = S.st; S.tick++;
     if (S.fly) {
       S.fly.t++;
