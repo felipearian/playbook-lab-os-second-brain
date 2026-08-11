@@ -146,6 +146,8 @@
             + '</b> em ' + dl + 'd · <b>' + perDayTxt + '/dia</b></div>';
         }
       }
+      // nota opcional: contexto que impede ler o numero errado
+      if (n.note) html += '<div class="mc-pace mc-note">' + esc(n.note) + '</div>';
       card.innerHTML = html;
       if (n.stale) card.title = 'Última atualização: ' + (n.updated_at || 'desconhecida') + ' (fonte: ' + (n.source || '?') + ')';
       else card.title = 'fonte: ' + (n.source || '?');

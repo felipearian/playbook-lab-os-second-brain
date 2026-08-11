@@ -1,110 +1,112 @@
 {
-  "_comment": "Contrato do Mission Control. As rotinas do Victor-OS (Composio, Apify, Unipile, Pipedrive, Whop, Calendar, Gmail) reescrevem state/mission.json neste formato. O server nunca chama API externa: ele so le este arquivo.",
-  "generated_at": "2026-08-10T07:00:00-03:00",
+  "_comment": "CONTRATO de exemplo do Mission Control. Valores sao placeholders, nao dados reais. As rotinas do Victor-OS reescrevem state/mission.json neste formato. O server nunca chama API externa: ele so le este arquivo.",
+  "generated_at": "2026-08-11T07:00:00-03:00",
   "big_numbers": [
     {
       "key": "youtube_subs",
       "label": "Inscritos YouTube",
-      "value": 6540,
-      "delta_7d": 120,
-      "goal": 10000,
-      "goal_label": "meta ago",
+      "value": 1000,
+      "delta_7d": null,
+      "goal": 2000,
+      "goal_label": "meta mes",
       "format": "int",
       "source": "composio",
-      "updated_at": "2026-08-10T07:00:00-03:00",
+      "updated_at": "2026-08-11T07:00:00-03:00",
       "stale": false
     },
     {
       "key": "linkedin_followers",
       "label": "Seguidores LinkedIn",
-      "value": 21480,
-      "delta_7d": 190,
-      "goal": 24000,
-      "goal_label": "meta ago",
+      "value": 1000,
+      "delta_7d": null,
+      "goal": 2000,
+      "goal_label": "meta mes",
       "format": "int",
       "source": "unipile",
-      "updated_at": "2026-08-10T07:00:00-03:00",
+      "updated_at": "2026-08-11T07:00:00-03:00",
       "stale": false
     },
     {
       "key": "instagram_followers",
       "label": "Seguidores Instagram",
-      "value": 168,
-      "delta_7d": 22,
+      "value": 1000,
+      "delta_7d": null,
       "goal": 2000,
-      "goal_label": "meta ago",
+      "goal_label": "meta mes",
       "format": "int",
       "source": "apify",
-      "updated_at": "2026-08-10T07:00:00-03:00",
+      "updated_at": "2026-08-11T07:00:00-03:00",
       "stale": false
     },
     {
       "key": "meetings_scheduled",
-      "label": "Reuniões agendadas",
-      "value": 7,
+      "label": "Reunioes agendadas",
+      "value": 10,
       "delta_7d": null,
       "goal": null,
-      "goal_label": "esta semana",
+      "goal_label": "mes corrente",
       "format": "int",
-      "source": "calendar",
-      "updated_at": "2026-08-10T07:00:00-03:00",
+      "source": "cal.com",
+      "updated_at": "2026-08-11T07:00:00-03:00",
       "stale": false
     },
     {
       "key": "revenue_forecast",
       "label": "Faturamento previsto",
-      "value": 96400,
-      "delta_7d": 12800,
-      "goal": 150000,
+      "value": 10000,
+      "delta_7d": null,
+      "goal": 100000,
       "goal_label": "meta MRR",
       "format": "brl",
       "source": "pipedrive",
-      "updated_at": "2026-08-10T07:00:00-03:00",
-      "stale": false
+      "updated_at": "2026-08-11T07:00:00-03:00",
+      "stale": false,
+      "note": "N dos M deals abertos estao sem valor"
     },
     {
-      "key": "community_members",
-      "label": "Inscritos comunidade",
-      "value": 1752,
-      "delta_7d": 31,
+      "key": "community_vip",
+      "label": "Membros VIP ativos",
+      "value": 10,
+      "delta_7d": null,
       "goal": null,
-      "goal_label": "pagantes ativos",
+      "goal_label": "pagantes na Whop",
       "format": "int",
       "source": "whop",
-      "updated_at": "2026-08-10T07:00:00-03:00",
-      "stale": false
-    },
-    {
-      "key": "community_mrr",
-      "label": "Faturamento comunidade",
-      "value": 2810,
-      "delta_7d": 60,
-      "goal": 3000,
-      "goal_label": "meta MRR",
-      "format": "brl",
-      "source": "whop",
-      "updated_at": "2026-08-10T07:00:00-03:00",
+      "updated_at": "2026-08-11T07:00:00-03:00",
       "stale": false
     }
   ],
   "brief": {
     "agenda": [
-      { "time": "14:00", "title": "Victor + Junior", "kind": "interna", "link": "" }
+      {
+        "time": "14:00",
+        "title": "Nome do lead ou cliente",
+        "kind": "venda | interna | cliente",
+        "link": "https://meet.google.com/xxx"
+      }
     ],
     "followups": [
       {
-        "deal": "Bebedouros #302",
+        "deal": "Empresa #000",
         "due": "2026-08-11",
         "value": 0,
         "stage": "Proposta",
-        "contact": { "name": "", "email": "", "phone": "" }
+        "contact": {
+          "name": "Nome do contato",
+          "email": "contato@exemplo.com",
+          "phone": "+55 00 00000-0000"
+        }
       }
     ],
     "emails": [
-      { "from": "", "subject": "", "why": "" }
+      {
+        "from": "Remetente",
+        "subject": "Assunto",
+        "why": "por que exige resposta hoje"
+      }
     ],
     "onde_parei": [
-      "Cravar pacote do Bebedouros (#302) e Monster Films (#306)"
+      "Pendencia que ficou do dia anterior, vinda do memory/diario"
     ]
   }
 }

@@ -86,6 +86,7 @@
 .mc-bar { height: 3px; border-radius: 2px; background: rgba(197,211,163,.16); margin-top: 10px; overflow: hidden; }
 .mc-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width .5s ease; }
 .mc-pace { font-size: 9.5px; color: var(--faint); margin-top: 6px; letter-spacing: .2px; }
+.mc-note { color: #E8B84B; opacity: .85; }
 .mc-pace b { color: var(--muted); font-weight: 600; }
 
 /* numero velho: apagado e marcado, nunca fingindo estar fresco */
