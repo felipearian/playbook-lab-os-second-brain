@@ -9,6 +9,12 @@ Mapa visual e memória consultável para o workspace de uma equipe que trabalha 
 ![Markdown](https://img.shields.io/badge/mem%C3%B3ria-Markdown-000000?logo=markdown&logoColor=white)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-CC_BY_4.0-lightgrey)
 
+## Veja funcionando
+
+O grafo de um workspace de exemplo (a empresa fictícia Rota Verde Snacks): passar o mouse num departamento, trocar o layout entre Hex, Rings e Force, abrir as pastas com Expand all e ver a legenda com a contagem por camada ARMS e por departamento.
+
+![Grafo do Second Brain: departamentos, layouts e legenda](docs/images/gifs/grafo.gif)
+
 ## Por que existe
 
 Empresas que crescem rápido espalham conhecimento por todo lado: playbooks de vendas, informações de clientes, scripts de automação, rotinas comerciais. O Second Brain junta isso numa base só, legível para pessoas e para copilotos de IA, e deixa claro o que existe, onde está e com o que se liga.
